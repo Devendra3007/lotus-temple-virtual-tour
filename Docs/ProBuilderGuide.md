@@ -1,0 +1,105 @@
+# ProBuilder guide
+
+ProBuilder is a modelling tool inside Unity (version 6.0.7 in this project). Read the first two sections, then your own.
+
+## 1. Unity basics
+
+| Action | How |
+|---|---|
+| Look around | Hold right mouse button, move the mouse |
+| Fly | Hold right mouse button + `W A S D` |
+| Focus on the selected object | `F` |
+| Move / Rotate / Scale | `W` / `E` / `R` |
+| Duplicate | `Ctrl+D` |
+| Undo | `Ctrl+Z` |
+| Snap a corner onto another corner | Hold `V` while moving |
+
+The **Hierarchy** lists objects in the scene, the **Project** window lists files, and the **Inspector** shows settings for what you selected.
+
+## 2. ProBuilder basics
+
+**Make a shape:** `Tools > ProBuilder > Editors > New Shape`, pick a shape, then click and drag in the Scene view. Set exact sizes in the shape settings panel.
+
+**Edit a shape:** select it, then choose the **ProBuilder** tool context at the top of the Tools overlay in the Scene view. Now you can edit parts of it:
+
+- **Vertex** (corner points), **Edge** (lines), **Face** (surfaces). Press `G` to switch between them.
+- Press `Esc` to go back to selecting whole objects.
+- Right-click the object to see the actions for your selection.
+
+| Action | Shortcut or menu |
+|---|---|
+| Extrude (pull out new geometry) | `Ctrl+E`, or hold `Shift` while moving a face |
+| Add a line of edges around a shape | `Alt+U` (Insert Edge Loop) |
+| Merge selected vertices into one point | `Alt+C` (Collapse) |
+| Join vertices that are very close | `Alt+V` (Weld) |
+| Turn a face inside out | `Alt+N` (Flip Face Normals) |
+| Set the pivot to the selection | `Ctrl+J` |
+| Mirror an object | `Tools > ProBuilder > Object > Mirror Objects` |
+| Combine objects | `Tools > ProBuilder > Object > Merge Objects` |
+
+**Colour:** right-click in your `Materials` folder, **Create > Material**, set **Base Map** colour, then drag it onto an object or a selected face.
+
+### The ring trick (used by everyone)
+
+Anything that repeats nine times around the temple:
+
+1. Create an empty object (`GameObject > Create Empty`) at `(0, 0, 0)` and name it, for example `Pool_01`.
+2. Put your model **inside** it, and move the model out along `+Z` to its distance from the centre.
+3. Make the empty object a prefab.
+4. Duplicate it 8 times and set the **Y rotation** of the copies to 40, 80, 120, 160, 200, 240, 280, 320.
+
+Edit the prefab once and all nine update.
+
+## 3. Grounds (Teammate 2)
+
+1. **Podium:** New Shape > **Cylinder**, **Sides Count** 9, radius about 38, height 3. Put its base on `Y = 0`.
+2. **Steps:** New Shape > **Stairs**, 3 m high, step count 15 to 20. Use the ring trick for all nine sides.
+3. **Pools:** `Tools > ProBuilder > Editors > New PolyShape`. Click points to draw the pool outline, then drag to give it height. Make a rim, with a flat blue surface slightly below it for water. Ring trick.
+4. **Paths:** thin cubes or PolyShapes, just above the ground.
+5. **Lamp posts and signboards:** cylinders and cubes. Combine each into one object, then make it a prefab.
+6. **Garden:** build one or two simple trees or bushes and reuse them.
+
+## 4. Prayer hall (Teammate 3)
+
+1. **Floor:** New Shape > **Cylinder**, **Sides Count** 9, radius 17, height 0.2, with its top on `Y = 3`.
+2. **Bench:** a cube for the seat (about 1.8 × 0.08 × 0.45 m, top 0.45 m above the floor), a cube for the back, two for the legs. Merge, make a prefab, and place in rows.
+3. **Doors:** a frame made from cubes or the **Door** shape, about 3 m high. Ring trick.
+4. **Inner ribs:** New Shape > **Arch**, raise **Sides Count** until smooth, keep the thickness small. Ring trick.
+5. **Reading stand:** a simple, movable stand. No raised platform.
+6. **Lamps:** simple shapes with an emissive material rather than real lights.
+
+## 5. Petals (Teammate 1)
+
+Build **one** petal of each type. These numbers are starting guesses for the **outer** petal, so adjust them against reference photos.
+
+**Make half a petal**
+
+1. New Shape > **Plane**, 7.7 wide and 22 long, **Width Cuts** 3, **Height Cuts** 7.
+2. Set its rotation to `X = 90`, so it stands upright facing `+Z`. Its bottom should be on `Y = 0`, and one long side on `X = 0` (this is the centre line).
+3. **Outline:** in Vertex mode, work row by row from the bottom. Keep centre-line vertices on `X = 0` and squeeze the others so the row's width is about 70, 90, 100, 95, 85, 70, 50, 28, 0 percent of full width. Collapse the top row to make the tip.
+4. **Bend:** move whole rows in `Z` by about 0, 0.5, 0.8, 0.5, -0.3, -1.5, -3, -5, -7 so the tip curls toward the centre.
+5. **Cup:** pull the outer-edge vertices about 1.5 m toward `-Z`, and the columns next to them a bit less.
+
+**Make it whole**
+
+6. Select a vertex at the bottom of the centre line and press `Ctrl+J` to put the pivot there.
+7. **Mirror Objects** on `X`, with **Duplicate** ticked. If the halves don't meet, drag one with `V` snapping.
+8. **Merge Objects**, then select all vertices and press `Alt+V`.
+
+**Give it thickness**
+
+9. Duplicate the object (`Ctrl+D`) and set the copy aside without moving it.
+10. On the original, select all faces and extrude by `0.25`.
+11. On the copy, use `Tools > ProBuilder > Object > Flip Object Normals`. This is the inner side.
+12. Merge the two objects and weld again.
+
+**Smooth and repeat**
+
+13. Open `Tools > ProBuilder > Editors > Open Smoothing Editor`, select the front faces and give them group 1, then the back faces group 2.
+14. Apply a white material and use the ring trick. Starting distances from the centre: entrance 33, outer 26, inner 17.
+
+## 6. Making things work in VR (Teammate 1)
+
+- **Walkable floor:** the object needs a collider. Add a **Teleportation Area** component and set its **Interaction Layer Mask** to `Teleport`.
+- **Grabbable object:** add a **Box Collider**, then **XR Grab Interactable**.
+- **Testing without a headset:** import **XR Interaction Simulator** from the Package Manager (XR Interaction Toolkit > Samples), then enable it in Project Settings under XR Interaction Toolkit.
