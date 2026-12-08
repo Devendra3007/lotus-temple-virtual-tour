@@ -18,7 +18,7 @@ A VR model of the Bahá'í Lotus Temple (New Delhi), built in Unity by a team of
 |---|---|---|---|
 | Teammate 1 | Temple and VR | 3 petal types, rings, interactions, final scene | `Assets/LotusTemple/Temple` |
 | Teammate 2 | Grounds | Podium, steps, 9 pools, paths, lamp posts, signboards, garden | `Assets/LotusTemple/Grounds` |
-| Teammate 3 | Prayer hall | Floor, benches, 9 doors, inner ribs, lights, simple reading stand | `Assets/LotusTemple/Interior` |
+| Teammate 3 | Prayer hall | Floor, benches, 9 arches and glass doors, inner ribs, skylight, lights, simple reading stand | `Assets/LotusTemple/Interior` |
 
 The real hall is a place of silent prayer with **no statues, pictures, altar or pulpit**. Keep it that way.
 
@@ -53,4 +53,6 @@ These are working estimates for our model, not survey data. Change them only aft
 
 The top photo's edges are slightly tilted on purpose, so that the temple in it is straight. Don't move or rotate the photos. To avoid selecting them by accident, click the hand icon beside **ReferenceImages** in the Hierarchy.
 
-Hide either one with the eye icon in the Hierarchy. They show in Play mode in the editor, but are left out of the headset build. Photo credits are in [Docs/Credits.md](Docs/Credits.md).
+For the prayer hall, there are also two inside photos in the same folder, `Interior_Hall.jpg` and `Interior_Skylight.jpg`. For step-by-step tracing, see **Modelling over the photos** in the [ProBuilder guide](Docs/ProBuilderGuide.md).
+
+Hide either outside photo with the eye icon in the Hierarchy. They show in Play mode in the editor, but are left out of the headset build. Photo credits are in [Docs/Credits.md](Docs/Credits.md).

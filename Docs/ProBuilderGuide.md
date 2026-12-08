@@ -54,6 +54,26 @@ Edit the prefab once and all nine update.
 
 **Traced from the photo?** It is already in the right place, so don't move it. Drag it onto the empty object, then give the 8 copies Y rotations 40, 80 ... 320.
 
+### Modelling over the photos
+
+The **ReferenceImages** object in `BasicScene` holds the two outside photos. First click the hand icon beside it in the Hierarchy, so you can't select it by accident.
+
+**Tracing a shape on the ground** (podium, pools, paths):
+
+1. Click the green `Y` on the gizmo in the corner of the Scene view to look straight down. Click the cube in the middle of the gizmo until the label says **Iso**, which removes perspective.
+2. Choose `Tools > ProBuilder > Editors > New PolyShape`.
+3. Click around the outline in the photo, one point at each corner. Use more points on curves.
+4. Click the first point again to close the outline, then set the height.
+5. Press `Esc` to leave the tool, then set the object's **Position Y** to where it belongs (usually `0`).
+
+**Matching a shape from the front** (petals):
+
+1. Click the blue `Z` on the gizmo, and make sure the label says **Iso**.
+2. Your model hides the photo behind it. Switch the Scene view draw mode to **Wireframe** to see through it.
+3. Place the full ring of nine first, then compare it with the photo. Edit the prefab and all nine change together.
+
+The inside photos can't be traced. Keep them open beside Unity and copy by eye.
+
 ## 3. Grounds (Teammate 2)
 
 1. **Podium:** use **New PolyShape** to trace the red platform around the petals on the top-view photo, following the rounded edges of the pools. Give it a height of 3 with its base on `Y = 0`.
@@ -65,12 +85,16 @@ Edit the prefab once and all nine update.
 
 ## 4. Prayer hall (Teammate 3)
 
-1. **Floor:** New Shape > **Cylinder**, **Sides Count** 9, radius 17, height 0.2, with its top on `Y = 3`.
-2. **Bench:** a cube for the seat (about 1.8 × 0.08 × 0.45 m, top 0.45 m above the floor), a cube for the back, two for the legs. Merge, make a prefab, and place in rows.
-3. **Doors:** a frame made from cubes or the **Door** shape, about 3 m high. Ring trick.
-4. **Inner ribs:** New Shape > **Arch**, raise **Sides Count** until smooth, keep the thickness small. Ring trick.
-5. **Reading stand:** a simple, movable stand. No raised platform.
-6. **Lamps:** simple shapes with an emissive material rather than real lights.
+Look at the two photos first: [the hall](../Assets/LotusTemple/Reference/Interior_Hall.jpg) and [the skylight](../Assets/LotusTemple/Reference/Interior_Skylight.jpg). They are also in `Assets/LotusTemple/Reference`.
+
+1. **Floor:** New Shape > **Cylinder**, **Sides Count** 9, radius 17, height 0.2, with its top on `Y = 3`. Pale marble.
+2. **Bench:** wooden, with an open back. A cube for the seat (about 1.8 × 0.08 × 0.45 m, top 0.45 m above the floor), thin cubes for the back and legs. Merge, make a prefab, and place in straight rows facing the same way.
+3. **Arches:** nine tall pointed arches surround the hall, one facing each entrance. Start with New Shape > **Arch**, raise **Sides Count** until smooth, then pull the top upward to make it pointed. Ring trick (0, 40, 80...).
+4. **Glass walls and doors:** behind each arch is a wall of glass divided by a grid of thin frames, with the door at the bottom. Build the frames from thin cubes. Ring trick (0, 40, 80...).
+5. **Ribs:** thin ribs rise from the top of each arch and cross each other to make a diamond pattern on the ceiling. Build the ribs for one side only, then ring trick.
+6. **Skylight:** a nine-pointed star of glass with a round gold centre, at the top of the ceiling (roughly 28 m above the floor). The real centre carries sacred Bahá'í calligraphy, so use a **plain gold disc** instead of copying it.
+7. **Reading stand:** a simple, movable stand, not a pulpit.
+8. **Lamps:** warm glows where the ribs meet the arches. Use an emissive material rather than real lights.
 
 ## 5. Petals (Teammate 1)
 
