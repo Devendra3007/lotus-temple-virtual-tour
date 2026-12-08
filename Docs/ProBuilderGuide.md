@@ -50,11 +50,15 @@ Anything that repeats nine times around the temple:
 
 Edit the prefab once and all nine update.
 
+**Offset rings:** pools, outer petals and inner petals sit between the entrances. If you built one at the centre and moved it out along `+Z`, use Y rotations 20, 60, 100, 140, 180, 220, 260, 300, 340.
+
+**Traced from the photo?** It is already in the right place, so don't move it. Drag it onto the empty object, then give the 8 copies Y rotations 40, 80 ... 320.
+
 ## 3. Grounds (Teammate 2)
 
-1. **Podium:** New Shape > **Cylinder**, **Sides Count** 9, radius about 38, height 3. Put its base on `Y = 0`.
+1. **Podium:** use **New PolyShape** to trace the red platform around the petals on the top-view photo, following the rounded edges of the pools. Give it a height of 3 with its base on `Y = 0`.
 2. **Steps:** New Shape > **Stairs**, 3 m high, step count 15 to 20. Use the ring trick for all nine sides.
-3. **Pools:** `Tools > ProBuilder > Editors > New PolyShape`. Click points to draw the pool outline, then drag to give it height. Make a rim, with a flat blue surface slightly below it for water. Ring trick.
+3. **Pools:** `Tools > ProBuilder > Editors > New PolyShape`. Click points to draw the pool outline, then drag to give it height. Make a rim, with a flat blue surface slightly below it for water. Trace one pool from the photo, then follow **Traced from the photo** in the ring trick.
 4. **Paths:** thin cubes or PolyShapes, just above the ground.
 5. **Lamp posts and signboards:** cylinders and cubes. Combine each into one object, then make it a prefab.
 6. **Garden:** build one or two simple trees or bushes and reuse them.
@@ -70,7 +74,7 @@ Edit the prefab once and all nine update.
 
 ## 5. Petals (Teammate 1)
 
-Build **one** petal of each type. These numbers are starting guesses for the **outer** petal, so adjust them against reference photos.
+Build **one** petal of each type. These numbers are starting guesses for the **outer** petal, so adjust them against the **FrontView** reference photo.
 
 **Make half a petal**
 
@@ -96,7 +100,7 @@ Build **one** petal of each type. These numbers are starting guesses for the **o
 **Smooth and repeat**
 
 13. Open `Tools > ProBuilder > Editors > Open Smoothing Editor`, select the front faces and give them group 1, then the back faces group 2.
-14. Apply a white material and use the ring trick. Starting distances from the centre: entrance 33, outer 26, inner 17.
+14. Apply a white material and use the ring trick: entrance petals at 0, 40, 80..., outer and inner petals at 20, 60, 100.... Starting distances from the centre are entrance 33, outer 26, inner 17; adjust them to match the photos.
 
 ## 6. Making things work in VR (Teammate 1)
 

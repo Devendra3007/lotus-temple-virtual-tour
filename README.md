@@ -33,11 +33,24 @@ These are working estimates for our model, not survey data. Change them only aft
 | Centre of the temple | position `(0, 0, 0)` |
 | "Side 1" (main entrance) | faces `+Z` |
 | Angle between the 9 sides | 40° |
-| Ground level | `Y = 0` |
+| Ground level | `Y = 0` (the floor is 250 × 250 m, grid squares are 1 m) |
+| Player start | `(0, 0, 100)` on the main walkway, facing the temple |
 | Top of podium (temple floor) | `Y = 3` |
 | Temple width | about 70 m (radius 35) |
 | Prayer hall floor radius | about 17 m |
-| Pools | between radius 40 and 55 |
+| Pools | between radius 31 and 55 |
+| Outer path around the pools | about radius 64 |
 | Petal heights above the podium | entrance 8 m, outer 22 m, inner 34 m |
+| Y rotation of the 9 entrance petals and doors | 0, 40, 80 ... 320 |
+| Y rotation of the outer petals, inner petals and pools | 20, 60, 100 ... 340 |
 
-Look at an aerial photo of the real temple before placing anything, to see how the rings and pools line up.
+## 4. Reference photos
+
+`BasicScene` contains a **ReferenceImages** object with two photos to model against. If your scene doesn't have it, drag `Assets/LotusTemple/Reference/ReferenceImages.prefab` into the Hierarchy and leave it where it lands.
+
+- **TopView** lies on the ground. Trace the layout from it. Look straight down (click the green `Y` on the Scene view gizmo). Tall parts of the temple appear a few metres off, so trust it most for things on the ground.
+- **FrontView** stands behind the temple. Use it for petal curves (click the blue `Z` on the gizmo to look from the front). It was taken from the ground, so heights near the base are not reliable.
+
+The top photo's edges are slightly tilted on purpose, so that the temple in it is straight. Don't move or rotate the photos. To avoid selecting them by accident, click the hand icon beside **ReferenceImages** in the Hierarchy.
+
+Hide either one with the eye icon in the Hierarchy. They show in Play mode in the editor, but are left out of the headset build. Photo credits are in [Docs/Credits.md](Docs/Credits.md).
