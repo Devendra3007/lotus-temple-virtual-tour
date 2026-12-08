@@ -8,9 +8,8 @@ A VR model of the Bahá'í Lotus Temple (New Delhi), built in Unity by a team of
 
 1. Install **Unity Hub**, then Unity **6000.0.61f1**. It must be this exact version. Tick **Android Build Support** if you will build to the headset.
 2. Install **Git for Windows** from <https://git-scm.com> with the default options. Unity needs it to download one of the project's packages.
-3. Get the project folder from Teammate 1.
-4. In Unity Hub: **Add > Add project from disk**, pick the project folder, and open it. The first time takes several minutes.
-5. Open `Assets/Scenes/BasicScene.unity`.
+3. In Unity Hub: **Add > Add project from disk**, pick the project folder, and open it. The first time takes several minutes.
+4. Open `Assets/Scenes/BasicScene.unity`.
 
 ## 2. Who builds what
 
