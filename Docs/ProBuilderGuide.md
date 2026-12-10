@@ -97,16 +97,19 @@ Look at the two photos first: [the hall](../Assets/LotusTemple/Reference/Interio
 | `Hall_Ribs` | The rib pattern: a vertical rib on each pier, diagonal ribs from each arch top, and borders around the arches |
 | `Skylight_Panes`, `Skylight_Cap`, `Skylight_GoldMedallion` | The glowing nine-pointed star, the plaster disc around it, and the plain gold centre (8.4 m across) |
 | `Hall_Light_*`, `Skylight_Glow` | Warm lights. They are baked into the lightmap (see section 7), so they only matter while baking |
+| `Aisle_Runners` | Nine darker floor strips, 1.6 m wide, from the middle out to each door (0, 40, 80 ... 320). They mark the 2 m aisles. They are baked, so they are marked static |
+| `Seating` | 72 benches in nine blocks (`Block_1` to `Block_9`) between the aisles, in rows facing the centre. Every bench is the `Bench` prefab (`Assets/LotusTemple/Prefabs`): 2.4 m long, with an open slatted back, legs and rails, and the `Bench_Wood` material. The benches are not static, so the light probes light them, and they have no colliders |
+
+To change the look of all the benches, double-click `Bench.prefab` and edit it in Prefab Mode. To add or move a bench, drag the prefab into a `Block_n` object. Keep it more than 1 m from an aisle centre line (so the aisles stay 2 m wide) and inside 13 m of the centre.
 
 The shell has **no collider on purpose**, so it never blocks teleporting. Keep it that way for anything the player might walk into or past. Don't move or scale the dome: it was fitted to the petals. If you must change it, tell Teammate 1.
 
 **Still to build** (all inside the hall, floor top at `Y = 3.2`, keep everything within radius 13 m of the centre so it clears the dome):
 
 1. **Floor:** replace `HallFloor_Placeholder` (a round disc, radius 17, 0.2 m tall) with your own. A pale marble with a darker pattern is fine. Keep its top at `Y = 3.2` and keep the collider and **Teleportation Area** components.
-2. **Bench:** wooden, with an open back. A cube for the seat (about 1.8 × 0.08 × 0.45 m, top 0.45 m above the floor), thin cubes for the back and legs. Merge, make a prefab, and place in straight rows facing the same way. Leave an aisle at least 1.5 m wide from each door to the middle, so the player can walk in.
-3. **Glass walls and doors:** behind each arch is a wall of glass divided by a grid of thin frames, with the door at the bottom. Build one with thin cubes and use the ring trick (0, 40, 80...). The arch openings are already cut in the dome shell, so you only fill them.
-4. **Reading stand:** a simple, movable stand, not a pulpit.
-5. **Lamps:** small warm glows where the ribs meet the arches. Use an emissive material rather than real lights.
+2. **Glass walls and doors:** behind each arch is a wall of glass divided by a grid of thin frames, with the door at the bottom. Build one with thin cubes and use the ring trick (0, 40, 80...). The arch openings are already cut in the dome shell, so you only fill them.
+3. **Reading stand:** a simple, movable stand, not a pulpit.
+4. **Lamps:** small warm glows where the ribs meet the arches. Use an emissive material rather than real lights.
 
 The real skylight centre carries sacred Bahá'í calligraphy, so we use a **plain gold disc** and don't copy it.
 
