@@ -69,11 +69,14 @@ Everything below is already in `TempleScene`. Most of it uses Unity's built-in X
 
 | What | How it works | Where |
 |---|---|---|
-| Doors | Grab a door leaf and swing it. Components on each leaf: Box Collider, XR Simple Interactable, our `HingedDoor` script | `TempleInterior/Hall_Doors` |
+| Doors | Point at a door and squeeze the **grip**, then move your hand to swing it. It opens both ways (in or out, up to 100 degrees), keeps swinging a little if you flick it, and makes a soft thud when it shuts. Each leaf has two gold handles. Components on each leaf: Box Collider, XR Simple Interactable, Audio Source, our `HingedDoor` script | `TempleInterior/Hall_Doors` |
 | Sitting | Aim the teleport ray at a bench seat and you land on it, facing the middle of the hall. Each bench has a `SitAnchor` child with a Teleportation Anchor | `TempleInterior/Seating` |
-| Prayer book | Pick it up with XR Grab Interactable. Let go near the reading stand and the XR Socket Interactor (`BookSocket`) takes it back | `TempleInterior/ReadingStand_Group` |
+| Prayer book | An open book with two verses by Bahá’u’lláh, on the reading stand just inside the main door (the stand faces the door). Squeeze the **grip** to pick it up and hold it up to read. Let go near the stand and the XR Socket Interactor (`BookSocket`) takes it back. The book's `HoldPoint` child sets how it sits in your hand (page tilted towards your eyes), and the `BookSocket` is turned to match so the book lies right on the stand. It rustles when lifted or released, and our small `ReturnToStand` script puts it back after 8 seconds if it is dropped elsewhere. A `BookHint` card above the stand explains this and always turns to face you, using Unity's built-in Look At Constraint (no script) | `TempleInterior/ReadingStand_Group` |
+| Tour board | A map board beside the walkway near the player start. It shows the eight stops on a top-down picture of the site, with a route line. No script, just a quad with the map picture, discs and TextMeshPro text | `TourBoard` in the scene |
 | Tour stops | A gold disc on the floor. Teleport onto it and you face an information board | `TourStops` in the scene |
-| Solid objects | Box and Mesh Colliders on the hall walls, backrests, props and garden furniture, so you cannot walk through them | everywhere |
+| Solid objects | Box and Mesh Colliders on the hall walls, backrests, props and garden furniture, so you cannot walk through them. Each pool also has a `PoolBarrier` (layer 30) that stops you walking into the water but lets the teleport ray pass | everywhere, `Pools/Pool_0x/PoolBarrier` |
+
+**Controls (right or left controller):** **Grip** = grab (doors, book). **Trigger** = press buttons. **Thumbstick** = move, turn and teleport (the default XR Interaction Toolkit bindings, in `XRI Default Input Actions`).
 
 **Add a tour stop:** drag `Assets/LotusTemple/Prefabs/TourStop.prefab` into the scene. Put it where the visitor should stand (the disc is the standing spot, the board is 1.1 m in front of it). Turn it with the **Y rotation** to face what you want to describe. Open the **Plaque > Panel** children **Title** and **Body** and type your text in the **Text** box. Check the facts first. Keep the body under about 40 words so it fits. For the picture, take a screenshot of the scene (Game or Scene view) and save it as a 4:3 PNG in `Assets/LotusTemple/Textures/Plaques`. Then copy `Materials/Plaque_Image_Placeholder.mat`, drop your picture into its **Base Map** slot, and drag that material onto the **Image** child of the stop.
 
