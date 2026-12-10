@@ -35,13 +35,28 @@ These are working estimates for our model, not survey data. Change them only aft
 | Ground level | `Y = 0` (the floor is 250 × 250 m, grid squares are 1 m) |
 | Player start | `(0, 0, 100)` on the main walkway, facing the temple |
 | Top of podium (temple floor) | `Y = 3` |
-| Temple width | about 70 m (radius 35) |
-| Prayer hall floor radius | about 17 m |
-| Pools | between radius 31 and 55 |
+| Temple width | about 70 m (radius 35). The entrance petal tips reach radius 35.5 |
+| Podium (placeholder) | radius 34.5, 3 m tall. Teammate 2 replaces it |
+| Prayer hall floor radius | about 17 m (placeholder floor top at `Y = 3.2`) |
+| Inside of the hall dome | radius about 14 m at the bottom, narrowing to about 4 m at the skylight |
+| Hall dome height | skylight 28.5 m above the floor, nine arches 15 m tall and about 7 m wide at the base |
+| Pools | between radius 31 and 55 (check against the top photo, the podium edge is at 34.5) |
 | Outer path around the pools | about radius 64 |
-| Petal heights above the podium | entrance 8 m, outer 22 m, inner 34 m |
+| Petal heights above the podium | entrance 8 m (4.6 m at the tip), outer 25 m, inner 34 m |
+| Where each petal stands (distance from the centre to its foot) | entrance 21.5 m (it points outward, tip at 35.5), outer 30 m, inner 17 m |
 | Y rotation of the 9 entrance petals and doors | 0, 40, 80 ... 320 |
 | Y rotation of the outer petals, inner petals and pools | 20, 60, 100 ... 340 |
+
+### Where things are
+
+| What | Where |
+|---|---|
+| Final scene (temple, rig, lighting) | `Assets/Scenes/TempleScene.unity`. Teammate 1 owns it. Don't edit it without asking |
+| Petal prefabs | `Assets/LotusTemple/Prefabs`: `OuterPetalRoot`, `InnerPetalRoot`, `EntrancePetalRoot` |
+| Placeholder podium, hall floor and main steps | `TempleBase` in the scene. Names end in `_Placeholder` |
+| Hall dome, ribs, skylight and hall lights | `TempleInterior` in the scene |
+| Materials and textures | `Assets/LotusTemple/Materials`, `Assets/LotusTemple/Textures` |
+| Baked lighting | `Assets/LotusTemple/Lighting` and `Assets/Scenes/TempleScene/`. See [section 7 of the ProBuilder guide](Docs/ProBuilderGuide.md#7-baked-lighting-teammate-1-only) |
 
 ## 4. Reference photos
 

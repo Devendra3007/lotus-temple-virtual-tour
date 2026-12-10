@@ -76,8 +76,10 @@ The inside photos can't be traced. Keep them open beside Unity and copy by eye.
 
 ## 3. Grounds (Teammate 2)
 
+A plain placeholder podium (`Podium_Placeholder`, a round disc of radius 34.5) and one flight of steps at the main entrance (`MainSteps_Placeholder`, 17 steps, 14 m wide) already exist inside `TempleBase`. Replace them with your own. Keep the podium top at `Y = 3`, and delete the placeholders when yours are in. The placeholder podium has a collider and a **Teleportation Area**, so copy those two components onto your replacement or players can't teleport onto it.
+
 1. **Podium:** use **New PolyShape** to trace the red platform around the petals on the top-view photo, following the rounded edges of the pools. Give it a height of 3 with its base on `Y = 0`.
-2. **Steps:** New Shape > **Stairs**, 3 m high, step count 15 to 20. Use the ring trick for all nine sides.
+2. **Steps:** New Shape > **Stairs**, 3 m high, step count 15 to 20 (the placeholder uses 17). Use the ring trick for all nine sides.
 3. **Pools:** `Tools > ProBuilder > Editors > New PolyShape`. Click points to draw the pool outline, then drag to give it height. Make a rim, with a flat blue surface slightly below it for water. Trace one pool from the photo, then follow **Traced from the photo** in the ring trick.
 4. **Paths:** thin cubes or PolyShapes, just above the ground.
 5. **Lamp posts and signboards:** cylinders and cubes. Combine each into one object, then make it a prefab.
@@ -87,47 +89,87 @@ The inside photos can't be traced. Keep them open beside Unity and copy by eye.
 
 Look at the two photos first: [the hall](../Assets/LotusTemple/Reference/Interior_Hall.jpg) and [the skylight](../Assets/LotusTemple/Reference/Interior_Skylight.jpg). They are also in `Assets/LotusTemple/Reference`.
 
-1. **Floor:** New Shape > **Cylinder**, **Sides Count** 9, radius 17, height 0.2, with its top on `Y = 3`. Pale marble.
-2. **Bench:** wooden, with an open back. A cube for the seat (about 1.8 × 0.08 × 0.45 m, top 0.45 m above the floor), thin cubes for the back and legs. Merge, make a prefab, and place in straight rows facing the same way.
-3. **Arches:** nine tall pointed arches surround the hall, one facing each entrance. Start with New Shape > **Arch**, raise **Sides Count** until smooth, then pull the top upward to make it pointed. Ring trick (0, 40, 80...).
-4. **Glass walls and doors:** behind each arch is a wall of glass divided by a grid of thin frames, with the door at the bottom. Build the frames from thin cubes. Ring trick (0, 40, 80...).
-5. **Ribs:** thin ribs rise from the top of each arch and cross each other to make a diamond pattern on the ceiling. Build the ribs for one side only, then ring trick.
-6. **Skylight:** a nine-pointed star of glass with a round gold centre, at the top of the ceiling (roughly 28 m above the floor). The real centre carries sacred Bahá'í calligraphy, so use a **plain gold disc** instead of copying it.
-7. **Reading stand:** a simple, movable stand, not a pulpit.
-8. **Lamps:** warm glows where the ribs meet the arches. Use an emissive material rather than real lights.
+**Already built (don't redo these).** Teammate 1 made the hall shell as one object group, `TempleInterior`:
+
+| Object | What it is |
+|---|---|
+| `Hall_DomeShell` | The plaster dome that closes the hall, with nine pointed arch openings (15 m tall, about 7 m wide at the base) facing the entrances at 0, 40, 80 ... 320. It follows the inside of the inner petals, so it is about 14 m in radius at the bottom, 4 m at the top, and 28.5 m tall |
+| `Hall_Ribs` | The rib pattern: a vertical rib on each pier, diagonal ribs from each arch top, and borders around the arches |
+| `Skylight_Panes`, `Skylight_Cap`, `Skylight_GoldMedallion` | The glowing nine-pointed star, the plaster disc around it, and the plain gold centre (8.4 m across) |
+| `Hall_Light_*`, `Skylight_Glow` | Warm lights. They are baked into the lightmap (see section 7), so they only matter while baking |
+
+The shell has **no collider on purpose**, so it never blocks teleporting. Keep it that way for anything the player might walk into or past. Don't move or scale the dome: it was fitted to the petals. If you must change it, tell Teammate 1.
+
+**Still to build** (all inside the hall, floor top at `Y = 3.2`, keep everything within radius 13 m of the centre so it clears the dome):
+
+1. **Floor:** replace `HallFloor_Placeholder` (a round disc, radius 17, 0.2 m tall) with your own. A pale marble with a darker pattern is fine. Keep its top at `Y = 3.2` and keep the collider and **Teleportation Area** components.
+2. **Bench:** wooden, with an open back. A cube for the seat (about 1.8 × 0.08 × 0.45 m, top 0.45 m above the floor), thin cubes for the back and legs. Merge, make a prefab, and place in straight rows facing the same way. Leave an aisle at least 1.5 m wide from each door to the middle, so the player can walk in.
+3. **Glass walls and doors:** behind each arch is a wall of glass divided by a grid of thin frames, with the door at the bottom. Build one with thin cubes and use the ring trick (0, 40, 80...). The arch openings are already cut in the dome shell, so you only fill them.
+4. **Reading stand:** a simple, movable stand, not a pulpit.
+5. **Lamps:** small warm glows where the ribs meet the arches. Use an emissive material rather than real lights.
+
+The real skylight centre carries sacred Bahá'í calligraphy, so we use a **plain gold disc** and don't copy it.
 
 ## 5. Petals (Teammate 1)
 
-Build **one** petal of each type. These numbers are starting guesses for the **outer** petal, so adjust them against the **FrontView** reference photo.
+The temple has three petal types, each a prefab in `Assets/LotusTemple/Prefabs`. Each prefab is an empty root (`...PetalRoot`) with the petal inside it. Don't rebuild them. To change one, double-click the prefab to open **Prefab Mode**, edit the vertices, and all nine copies follow.
 
-**Make half a petal**
+| Prefab | Size | What it looks like |
+|---|---|---|
+| `EntrancePetalRoot` | about 17.6 m wide, 14 m long, ridge 8 m high at the building end sloping down to 4.6 m at the tip | A low, broad hood over each door. Its sides come down to the podium and the doorway runs underneath |
+| `OuterPetalRoot` | about 19 m wide, 25 m tall, leaning 15.6 m toward the centre | The middle layer. It sits between two entrance hoods |
+| `InnerPetalRoot` | about 13 m wide, 34 m tall, leaning 13 m toward the centre | The tallest layer. The bottom four rows are narrow, so a pointed arch opens between neighbours at every door |
 
-1. New Shape > **Plane**, 7.7 wide and 22 long, **Width Cuts** 7, **Height Cuts** 3. (In ProBuilder the names are reversed: Width Cuts divides the long side and Height Cuts the short side. You should end up with 4 columns across and 8 rows up.)
-2. Set its rotation to `X = 90`, so it stands upright facing `+Z`. Its bottom should be on `Y = 0`, and one long side on `X = 0` (this is the centre line).
-3. **Outline:** in Vertex mode, work row by row from the bottom. Keep centre-line vertices on `X = 0` and squeeze the others so the row's width is about 70, 90, 100, 95, 85, 70, 50, 28, 0 percent of full width. Collapse the top row to make the tip.
-4. **Bend:** move whole rows in `Z` by about 0, 0.5, 0.8, 0.5, -0.3, -1.5, -3, -5, -7 so the tip curls toward the centre.
-5. **Cup:** pull the outer-edge vertices about 1.5 m toward `-Z`, and the columns next to them a bit less.
+**How the rings are placed.** Each ring (`OuterRing`, `InnerRing`, `EntranceRing`) is an empty object at `(0, 3, 0)` that holds nine empty `Slot_n` objects. Each slot holds one petal prefab.
 
-**Make it whole**
+| Ring | Slot Y rotations | Petal local position | Petal local Y rotation |
+|---|---|---|---|
+| Outer | 0, 40, 80 ... 320 | `(0, 0, -30)` | 0 |
+| Inner | 0, 40, 80 ... 320 | `(0, 0, -17)` | 0 |
+| Entrance | 20, 60, 100 ... 340 | `(0, 0, -21.5)` | 180 (so the tip points outward) |
 
-6. Select a vertex at the bottom of the centre line and press `Ctrl+J` to put the pivot there.
-7. **Mirror Objects** on `X`, with **Duplicate** ticked. If the halves don't meet, drag one with `V` snapping.
-8. **Merge Objects**, then select all vertices and press `Alt+V`.
+This puts the entrance hoods and doors at 0, 40, 80 ... 320, and the outer and inner petals at 20, 60, 100 ... 340, as in the table in the README.
 
-**Give it thickness**
+**How the outer petal was modelled** (use the same steps to make a new petal type):
 
-9. Duplicate the object (`Ctrl+D`) and set the copy aside without moving it.
-10. On the original, select all faces and extrude by `0.25`.
-11. On the copy, use `Tools > ProBuilder > Object > Flip Object Normals`. This is the inner side.
-12. Merge the two objects and weld again.
+1. New Shape > **Plane**, 7.7 wide and 22 long, **Width Cuts** 7, **Height Cuts** 0. (In ProBuilder the names are reversed: Width Cuts divides the long side. You end up with 8 rows in one column.) This is half of the petal.
+2. In the Vertex editor, set the outer point of each row, from the bottom, to a distance from the centre line of 6.0, 7.0, 7.7, 7.3, 6.6, 5.4, 3.8, 2.1 and 0 (the tip). The centre-line points stay on `X = 0`.
+3. **Bend:** move each row's points in `Z` by 0, 0, 0.5, 1, 2, 3.5, 5, 7 and 9, so the tip leans over.
+4. **Cup:** move the two outer edge points of each row about 1 m toward the side the tip leans, so the petal curves like a shell.
+5. Press `Ctrl+J` with a bottom centre point selected, so the pivot is at the foot. **Mirror Objects** on `X` with **Duplicate**, then **Merge Objects**, select all vertices and press `Alt+V`. Check the tip is one point.
+6. Select all faces and extrude by 0.5. Give all faces smoothing group 1 in `Tools > ProBuilder > Editors > Open Smoothing Editor`.
+7. Use the `Petal_White` material. Put the petal inside an empty root object and make that a prefab. To stand it upright, give the petal inside the root a rotation of `X = 90`.
+8. Scale the finished petal (all vertices, Scale tool) to the sizes in the table above. The inner petal was made by copying the outer one and scaling it taller and narrower.
 
-**Smooth and repeat**
-
-13. Open `Tools > ProBuilder > Editors > Open Smoothing Editor`, select the front faces and give them group 1, then the back faces group 2.
-14. Apply a white material and use the ring trick: entrance petals at 0, 40, 80..., outer and inner petals at 20, 60, 100.... Starting distances from the centre are entrance 33, outer 26, inner 17; adjust them to match the photos.
+**Check the outside faces the right way.** The outside of every petal must be its **front** face. If it is not, the baked lighting (section 7) makes the outside look dark grey. Select the petal in ProBuilder, switch to Face mode, select all faces and press `Alt+N` (Flip Face Normals).
 
 ## 6. Making things work in VR (Teammate 1)
 
-- **Walkable floor:** the object needs a collider. Add a **Teleportation Area** component and set its **Interaction Layer Mask** to `Teleport`.
+- **Walkable floor:** the object needs a collider. Add a **Teleportation Area** component and set its **Interaction Layer Mask** to `Teleport`. The ground plane, `Podium_Placeholder` and `HallFloor_Placeholder` already have both. To copy the settings, add the component, then use the three dots menu on a working one and **Copy Component**, then **Paste Component Values** on the new one.
+- **No colliders on the temple itself:** the petals and `Hall_DomeShell` have no colliders on purpose, so a teleport ray passes through them and a player can't get stuck. Only floors and steps get colliders.
+- **Doors:** the nine doorways are clear. A person-sized capsule walked in along each door line from outside to the centre in a test, and only stopped at the 0.2 m rim of the hall floor. Don't add anything solid in a doorway, and keep the aisle from each door to the middle open.
 - **Grabbable object:** add a **Box Collider**, then **XR Grab Interactable**.
 - **Testing without a headset:** import **XR Interaction Simulator** from the Package Manager (XR Interaction Toolkit > Samples), then enable it in Project Settings under XR Interaction Toolkit.
+
+## 7. Baked lighting (Teammate 1 only)
+
+The temple's light and shadows are baked into a lightmap, so they cost almost nothing on the headset. **Only Teammate 1 bakes.** Everyone else builds their part and leaves lighting alone.
+
+**What is set up**
+
+- Settings are in `Assets/LotusTemple/Lighting/TempleLighting.lighting`: the CPU lightmapper, 4 texels per metre, lightmaps up to 1024. A bake takes under a minute at these settings.
+- The sun and the hall lights are set to **Baked**. The glowing skylight (`Skylight_Glass`, `Medallion_Gold`) lights the hall because its material emission is baked.
+- The petals, podium, steps, hall floor, dome, ribs, skylight and ground plane are marked **Contribute GI**. The ground is baked at low detail so it doesn't use up the lightmap.
+- `TempleLightProbes` holds 94 light probes in the hall and on the podium. They light things that move, such as hands and controllers.
+
+**To bake:** open `TempleScene`, then `Window > Rendering > Lighting > Generate Lighting`. The results go into `Assets/Scenes/TempleScene/`.
+
+**When you add or change something**
+
+- Select it, open the **Static** drop-down at the top right of the Inspector, and tick **Contribute GI**. Anything that moves in the game must **not** be static.
+- ProBuilder objects also need lightmap UVs: run `Tools > ProBuilder > Object > Lightmap UVs`, or turn on **Auto Lightmap UVs** in the Lightmap UV Editor (`Tools > ProBuilder > Editors > Open Lightmap UV Editor`). On the big dome meshes this can freeze Unity for a few minutes, so don't leave it on while editing them.
+- After you move or edit static objects, bake again. Until you do, old shadows stay where the object used to be.
+- Thin one-sided shells need **Double Sided GI** ticked on their material, or light leaks through them. It is already on for `Petal_White`, `Interior_Plaster` and `Interior_Rib`.
+- Faces must point the right way, or the baked lighting looks dark. The outside of every petal and the inside of the hall dome must be the front face (see section 5).
+
+**Git:** the bake writes `Lightmap-*_comp_light.exr` (stored with Git LFS) and `LightingData.asset`. Each bake changes them, and two people's bakes can't be merged. If one of these files shows as changed after you pull, don't bake over it.
