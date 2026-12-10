@@ -102,7 +102,7 @@ Build **one** petal of each type. These numbers are starting guesses for the **o
 
 **Make half a petal**
 
-1. New Shape > **Plane**, 7.7 wide and 22 long, **Width Cuts** 3, **Height Cuts** 7.
+1. New Shape > **Plane**, 7.7 wide and 22 long, **Width Cuts** 7, **Height Cuts** 3. (In ProBuilder the names are reversed: Width Cuts divides the long side and Height Cuts the short side. You should end up with 4 columns across and 8 rows up.)
 2. Set its rotation to `X = 90`, so it stands upright facing `+Z`. Its bottom should be on `Y = 0`, and one long side on `X = 0` (this is the centre line).
 3. **Outline:** in Vertex mode, work row by row from the bottom. Keep centre-line vertices on `X = 0` and squeeze the others so the row's width is about 70, 90, 100, 95, 85, 70, 50, 28, 0 percent of full width. Collapse the top row to make the tip.
 4. **Bend:** move whole rows in `Z` by about 0, 0.5, 0.8, 0.5, -0.3, -1.5, -3, -5, -7 so the tip curls toward the centre.
