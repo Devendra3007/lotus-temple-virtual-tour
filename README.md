@@ -63,7 +63,23 @@ These are working estimates for our model, not survey data. Change them only aft
 | Materials and textures | `Assets/LotusTemple/Materials`, `Assets/LotusTemple/Textures` |
 | Baked lighting | `Assets/LotusTemple/Lighting` and `Assets/Scenes/TempleScene/`. See [section 7 of the ProBuilder guide](Docs/ProBuilderGuide.md#7-baked-lighting-teammate-1-only) |
 
-## 4. Reference photos
+## 4. VR interactions
+
+Everything below is already in `TempleScene`. Most of it uses Unity's built-in XR components, with no code. Our scripts are small on purpose (`Assets/LotusTemple/Scripts`, 20 to 50 lines each). Keep them that way.
+
+| What | How it works | Where |
+|---|---|---|
+| Doors | Grab a door leaf and swing it. Components on each leaf: Box Collider, XR Simple Interactable, our `HingedDoor` script | `TempleInterior/Hall_Doors` |
+| Sitting | Aim the teleport ray at a bench seat and you land on it, facing the middle of the hall. Each bench has a `SitAnchor` child with a Teleportation Anchor | `TempleInterior/Seating` |
+| Prayer book | Pick it up with XR Grab Interactable. Let go near the reading stand and the XR Socket Interactor (`BookSocket`) takes it back | `TempleInterior/ReadingStand_Group` |
+| Tour stops | A gold disc on the floor. Teleport onto it and you face an information board | `TourStops` in the scene |
+| Solid objects | Box and Mesh Colliders on the hall walls, backrests, props and garden furniture, so you cannot walk through them | everywhere |
+
+**Add a tour stop:** drag `Assets/LotusTemple/Prefabs/TourStop.prefab` into the scene. Put it where the visitor should stand (the disc is the standing spot, the board is 1.1 m in front of it). Turn it with the **Y rotation** to face what you want to describe. Open the **Plaque > Panel** children **Title** and **Body** and type your text in the **Text** box. Check the facts first. Keep the body under about 40 words so it fits. For the picture, take a screenshot of the scene (Game or Scene view) and save it as a 4:3 PNG in `Assets/LotusTemple/Textures/Plaques`. Then copy `Materials/Plaque_Image_Placeholder.mat`, drop your picture into its **Base Map** slot, and drag that material onto the **Image** child of the stop.
+
+**Test without a headset:** the object `XR Interaction Simulator` in the scene is switched off. Tick it to control the VR rig with the keyboard and mouse, press Play, and switch it off again before using a real headset.
+
+## 5. Reference photos
 
 `BasicScene` contains a **ReferenceImages** object with two photos to model against. If your scene doesn't have it, drag `Assets/LotusTemple/Reference/ReferenceImages.prefab` into the Hierarchy and leave it where it lands.
 
