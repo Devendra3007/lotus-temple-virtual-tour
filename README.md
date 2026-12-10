@@ -56,6 +56,7 @@ These are working estimates for our model, not survey data. Change them only aft
 | Grounds (podium ring, stairs, pools, paths, garden, lamp posts, signs, balustrades) | `Grounds` in the scene, copied from `Assets/Scenes/Teammate2Work.unity`. Prefabs in `Assets/LotusTemple/Grounds` |
 | Grounds realism pass (leaf-card trees, hedges, flower beds, kerbs, benches, bins, fountains, water shimmer) | `GroundsDetail`, `GroundsDetail2`; details in `Docs/ProBuilderGuide.md` section 9 |
 | HDRI sky and pool reflections | `Assets/LotusTemple/Sky`, `Materials/Temple_Sky_HDRI.mat`, `WaterReflections` in the scene; details in `Docs/ProBuilderGuide.md` section 11 |
+| Photographic surface textures (marble, sandstone, lawn) | `Assets/LotusTemple/Textures/PBR`; details in `Docs/ProBuilderGuide.md` section 12 |
 | Placeholder middle of the podium and the hall floor | `TempleBase` in the scene. Names end in `_Placeholder` |
 | Hall dome, ribs, skylight and hall lights | `TempleInterior` in the scene |
 | Sky, haze, trees and ambient sound | `Surroundings` and `Ambience` in the scene. See [section 8 of the ProBuilder guide](Docs/ProBuilderGuide.md#8-surroundings-and-sound-teammate-1) |

@@ -232,3 +232,28 @@ The project is built for PC VR (Windows, OpenXR), not standalone Quest. A Quest 
 
 - **Sky:** `Materials/Temple_Sky_HDRI.mat` (Skybox/Panoramic) uses `Assets/LotusTemple/Sky/Sky_Kloofendal_38d_4k.hdr`, a CC0 sky from Poly Haven (see `LICENSE.txt` in that folder). Its sun is at 38 degrees elevation, the same as our baked sun, and the material's Rotation (99.2) lines the HDRI sun up with our light. Mipmaps are off on purpose: with mipmaps a thin line shows where the panorama wraps around. The old procedural sky `Temple_Sky.mat` is kept in case you want to go back (Window > Rendering > Lighting > Skybox Material).
 - **Water:** `Grounds/Materials/Pool_Water.mat` is now darker turquoise, very glossy (smoothness 0.94) and uses its ripple normal map. `Scripts/WaterScroll.cs` slides the ripples. There are 9 baked reflection probes under `WaterReflections` (one per pool, box projected) so the water mirrors the sky and surroundings. All scenery has the "Reflection Probe Static" flag so it shows up in them. Re-bake (Lighting window) after moving pools or big scenery.
+
+## 12. Photographic surface textures (Teammate 1)
+
+CC0 PBR texture sets from Poly Haven are in `Assets/LotusTemple/Textures/PBR` (sources listed in `LICENSE.txt` there). The `*_pt.png` files are colour-corrected copies of the diffuse maps (brightness, tint), and `*_mask.png` files hold smoothness in the alpha channel (Unity's smoothness map format). Each material uses albedo + normal + smoothness mask.
+
+| Surface | Material | Texture set |
+|---------|----------|-------------|
+| Petals, pool rims, ledges (white marble) | `Petal_White`, `Pool_Rim`, `Ledge_Marble` | `floor_tiles_02`, brightened to near white |
+| Hall floor | `Hall_Floor` | `marble_01` |
+| Podium wall and stairs | `Podium` | `red_sandstone_pavement`, shifted red |
+| Walkways | `Path` | `red_sandstone_wall`, pink tint |
+| Lawn | `Grass` | `grass_ground`, made greener |
+
+These are shared material files, so Teammate 2 and 3 get them on pulling. To change a look, change the material's Base Map tint colour first. Tiling is set per material (Tiling X/Y), keep X and Y equal.
+
+## 13. Why the scene file is small now (Teammate 1)
+
+`TempleScene.unity` had grown to 105 MB (GitHub's limit is 100 MB per file) because every ProBuilder prop instance stored its own copy of its mesh plus ProBuilder's editing data inside the scene. Now it is about 4 MB and a normal text file again (no LFS), so small edits cost almost nothing to push.
+
+What was done:
+- Leftover overrides on the trees from before they were rebuilt were removed.
+- Props (benches, vases, plants, books, lamps, lamp posts, pools, stairs, paths, balustrades, signs, hall doors and glass, far ground and so on) were unpacked from their prefabs, their ProBuilder component was removed, and each distinct mesh was saved once under `Assets/LotusTemple/Meshes/Baked` (identical meshes such as the 81 benches share one asset).
+- The three petal prefabs (`EntrancePetalRoot`, `InnerPetalRoot`, `OuterPetalRoot`) were left alone so petals can still be edited with ProBuilder.
+
+Consequences: in `TempleScene` those props are now plain objects. To change one of them in ProBuilder, edit the prefab or the teammate's own scene, not `TempleScene`. Editing a prefab such as `Bench.prefab` no longer updates the placed copies in `TempleScene`. Do not add or edit ProBuilder objects directly in `TempleScene` without first checking the file size: new ProBuilder objects store their data in the scene again, so strip them (or save their mesh as an asset) when finished.
