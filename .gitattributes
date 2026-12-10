@@ -29,3 +29,6 @@
 *.ttf  filter=lfs diff=lfs merge=lfs -text
 *.otf  filter=lfs diff=lfs merge=lfs -text
 *.dll  filter=lfs diff=lfs merge=lfs -text
+
+# TempleScene is over GitHub's 100 MB file limit, so it goes through LFS (single owner, so no merging)
+Assets/Scenes/TempleScene.unity filter=lfs diff=lfs merge=lfs -text

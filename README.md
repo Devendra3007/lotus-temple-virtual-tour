@@ -36,7 +36,7 @@ These are working estimates for our model, not survey data. Change them only aft
 | Player start | `(0, 0, 100)` on the main walkway, facing the temple |
 | Top of podium (temple floor) | `Y = 3` |
 | Temple width | about 70 m (radius 35). The entrance petal tips reach radius 35.5 |
-| Podium (placeholder) | radius 34.5, 3 m tall. Teammate 2 replaces it |
+| Podium | Teammate 2's ring, radius 32.3 to 40, 3 m tall. The placeholder disc (radius 32.4) fills the middle |
 | Prayer hall floor radius | about 17 m (placeholder floor top at `Y = 3.2`) |
 | Inside of the hall dome | radius about 14 m at the bottom, narrowing to about 4 m at the skylight |
 | Hall dome height | skylight 28.5 m above the floor, nine arches 15 m tall and about 7 m wide at the base |
@@ -53,8 +53,11 @@ These are working estimates for our model, not survey data. Change them only aft
 |---|---|
 | Final scene (temple, rig, lighting) | `Assets/Scenes/TempleScene.unity`. Teammate 1 owns it. Don't edit it without asking |
 | Petal prefabs | `Assets/LotusTemple/Prefabs`: `OuterPetalRoot`, `InnerPetalRoot`, `EntrancePetalRoot` |
-| Placeholder podium, hall floor and main steps | `TempleBase` in the scene. Names end in `_Placeholder` |
+| Grounds (podium ring, stairs, pools, paths, garden, lamp posts, signs, balustrades) | `Grounds` in the scene, copied from `Assets/Scenes/Teammate2Work.unity`. Prefabs in `Assets/LotusTemple/Grounds` |
+| Grounds realism pass (leaf-card trees, hedges, flower beds, kerbs, benches, bins, fountains, water shimmer) | `GroundsDetail`, `GroundsDetail2`; details in `Docs/ProBuilderGuide.md` section 9 |
+| Placeholder middle of the podium and the hall floor | `TempleBase` in the scene. Names end in `_Placeholder` |
 | Hall dome, ribs, skylight and hall lights | `TempleInterior` in the scene |
+| Sky, haze, trees and ambient sound | `Surroundings` and `Ambience` in the scene. See [section 8 of the ProBuilder guide](Docs/ProBuilderGuide.md#8-surroundings-and-sound-teammate-1) |
 | Materials and textures | `Assets/LotusTemple/Materials`, `Assets/LotusTemple/Textures` |
 | Baked lighting | `Assets/LotusTemple/Lighting` and `Assets/Scenes/TempleScene/`. See [section 7 of the ProBuilder guide](Docs/ProBuilderGuide.md#7-baked-lighting-teammate-1-only) |
 
