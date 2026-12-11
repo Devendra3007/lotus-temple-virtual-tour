@@ -47,6 +47,19 @@ These are working estimates for our model, not survey data. Change them only aft
 | Y rotation of the 9 entrance petals and doors | 0, 40, 80 ... 320 |
 | Y rotation of the outer petals, inner petals and pools | 20, 60, 100 ... 340 |
 
+### Scene hierarchy (TempleScene)
+
+The scene has six top-level groups. Everything sits inside one of them, and every group is at position (0, 0, 0) with no rotation or scale, so moving an object from one group to another does not change where it is.
+
+| Group | What is inside |
+|---|---|
+| `Systems` | `XR Origin (XR Rig)` (player, controllers), `XR Interaction Manager`, `EventSystem`, `XR Interaction Simulator` (off) |
+| `Lighting` | `Directional Light`, `PostProcessVolume`, `OuterFillLights`, `Ambience` (sounds), `Probes` (light probes and reflection probes) |
+| `Temple` | `Petals` (`OuterRing`, `InnerRing`, `EntranceRing`), `TempleBase`, `TempleInterior` (`Shell`, `Lights`, `Props`, `Hall_Doors`, `Seating`, `ReadingStand_Group`, `Aisle_Runners`) |
+| `Grounds` | `Pools`, `Podium`, `Stairs`, `Balustrades`, `Paths` (with `Path_Kerbs`), `Garden` (lawn, trees, bushes, `Hedges_And_Beds`), `Furniture` (lamps, signs, benches, bins, fountains), `Surroundings` (boundary wall, tree belt, far scenery) |
+| `Tour` | `TourStops` (8 stops with plaques), `TourBoard` (map board) |
+| `EditorOnly` | `ReferenceImages` (the model-against photos) and the switched-off `Plane` |
+
 ### Where things are
 
 | What | Where |
@@ -54,12 +67,12 @@ These are working estimates for our model, not survey data. Change them only aft
 | Final scene (temple, rig, lighting) | `Assets/Scenes/TempleScene.unity`. Teammate 1 owns it. Don't edit it without asking |
 | Petal prefabs | `Assets/LotusTemple/Prefabs`: `OuterPetalRoot`, `InnerPetalRoot`, `EntrancePetalRoot` |
 | Grounds (podium ring, stairs, pools, paths, garden, lamp posts, signs, balustrades) | `Grounds` in the scene, copied from `Assets/Scenes/Teammate2Work.unity`. Prefabs in `Assets/LotusTemple/Grounds` |
-| Grounds realism pass (leaf-card trees, hedges, flower beds, kerbs, benches, bins, fountains, water shimmer) | `GroundsDetail`, `GroundsDetail2`; details in `Docs/ProBuilderGuide.md` section 9 |
-| HDRI sky and pool reflections | `Assets/LotusTemple/Sky`, `Materials/Temple_Sky_HDRI.mat`, `WaterReflections` in the scene; details in `Docs/ProBuilderGuide.md` section 11 |
+| Grounds realism pass (leaf-card trees, hedges, flower beds, kerbs, benches, bins, fountains, water shimmer) | `Grounds/Garden/Hedges_And_Beds`, `Grounds/Paths/Path_Kerbs`, `Grounds/Furniture`; details in `Docs/ProBuilderGuide.md` section 9 |
+| HDRI sky and pool reflections | `Assets/LotusTemple/Sky`, `Materials/Temple_Sky_HDRI.mat`, `Lighting/Probes/WaterReflections` in the scene; details in `Docs/ProBuilderGuide.md` section 11 |
 | Photographic surface textures (marble, sandstone, lawn) | `Assets/LotusTemple/Textures/PBR`; details in `Docs/ProBuilderGuide.md` section 12 |
-| Placeholder middle of the podium and the hall floor | `TempleBase` in the scene. Names end in `_Placeholder` |
-| Hall dome, ribs, skylight and hall lights | `TempleInterior` in the scene |
-| Sky, haze, trees and ambient sound | `Surroundings` and `Ambience` in the scene. See [section 8 of the ProBuilder guide](Docs/ProBuilderGuide.md#8-surroundings-and-sound-teammate-1) |
+| Placeholder middle of the podium and the hall floor | `Temple/TempleBase` in the scene. Names end in `_Placeholder` |
+| Hall dome, ribs, skylight and hall lights | `Temple/TempleInterior` (`Shell`, `Lights`) in the scene |
+| Boundary wall, tree belt, far scenery and ambient sound | `Grounds/Surroundings` (`Boundary`, `Trees_Near`, `Trees_Mid`, `Surroundings_Far`) and `Lighting/Ambience` in the scene. See [section 8 of the ProBuilder guide](Docs/ProBuilderGuide.md#8-surroundings-and-sound-teammate-1) |
 | Materials and textures | `Assets/LotusTemple/Materials`, `Assets/LotusTemple/Textures` |
 | Baked lighting | `Assets/LotusTemple/Lighting` and `Assets/Scenes/TempleScene/`. See [section 7 of the ProBuilder guide](Docs/ProBuilderGuide.md#7-baked-lighting-teammate-1-only) |
 
@@ -69,12 +82,12 @@ Everything below is already in `TempleScene`. Most of it uses Unity's built-in X
 
 | What | How it works | Where |
 |---|---|---|
-| Doors | Point at a door and squeeze the **grip**, then move your hand to swing it. It opens both ways (in or out, up to 100 degrees), keeps swinging a little if you flick it, and makes a soft thud when it shuts. Each leaf has two gold handles. Components on each leaf: Box Collider, XR Simple Interactable, Audio Source, our `HingedDoor` script | `TempleInterior/Hall_Doors` |
-| Sitting | Aim the teleport ray at a bench seat and you land on it, facing the middle of the hall. Each bench has a `SitAnchor` child with a Teleportation Anchor | `TempleInterior/Seating` |
-| Prayer book | An open book with two verses by Bahá’u’lláh, on the reading stand just inside the main door (the stand faces the door). Squeeze the **grip** to pick it up and hold it up to read. Let go near the stand and the XR Socket Interactor (`BookSocket`) takes it back. The book's `HoldPoint` child sets how it sits in your hand (page tilted towards your eyes), and the `BookSocket` is turned to match so the book lies right on the stand. It rustles when lifted or released, and our small `ReturnToStand` script puts it back after 8 seconds if it is dropped elsewhere. A `BookHint` card above the stand explains this and always turns to face you, using Unity's built-in Look At Constraint (no script) | `TempleInterior/ReadingStand_Group` |
-| Tour board | A map board beside the walkway near the player start. It shows the eight stops on a top-down picture of the site, with a route line. No script, just a quad with the map picture, discs and TextMeshPro text | `TourBoard` in the scene |
-| Tour stops | A gold disc on the floor. Teleport onto it and you face an information board | `TourStops` in the scene |
-| Solid objects | Box and Mesh Colliders on the hall walls, backrests, props and garden furniture, so you cannot walk through them. Each pool also has a `PoolBarrier` (layer 30) that stops you walking into the water but lets the teleport ray pass | everywhere, `Pools/Pool_0x/PoolBarrier` |
+| Doors | Point at a door and squeeze the **grip**, then move your hand to swing it. It opens both ways (in or out, up to 100 degrees), keeps swinging a little if you flick it, and makes a soft thud when it shuts. Each leaf has two gold handles. Components on each leaf: Box Collider, XR Simple Interactable, Audio Source, our `HingedDoor` script | `Temple/TempleInterior/Hall_Doors` |
+| Sitting | Aim the teleport ray at a bench seat and you land on it, facing the middle of the hall. Each bench has a `SitAnchor` child with a Teleportation Anchor | `Temple/TempleInterior/Seating` |
+| Prayer book | An open book with two verses by Bahá’u’lláh, on the reading stand just inside the main door (the stand faces the door). Squeeze the **grip** to pick it up and hold it up to read. Let go near the stand and the XR Socket Interactor (`BookSocket`) takes it back. The book's `HoldPoint` child sets how it sits in your hand (page tilted towards your eyes), and the `BookSocket` is turned to match so the book lies right on the stand. It rustles when lifted or released, and our small `ReturnToStand` script puts it back after 8 seconds if it is dropped elsewhere. A `BookHint` card above the stand explains this and always turns to face you, using Unity's built-in Look At Constraint (no script) | `Temple/TempleInterior/ReadingStand_Group` |
+| Tour board | A map board beside the walkway near the player start. It shows the eight stops on a top-down picture of the site, with a route line. No script, just a quad with the map picture, discs and TextMeshPro text | `Tour/TourBoard` in the scene |
+| Tour stops | A gold disc on the floor. Teleport onto it and you face an information board | `Tour/TourStops` in the scene |
+| Solid objects | Box and Mesh Colliders on the hall walls, backrests, props and garden furniture, so you cannot walk through them. Each pool also has a `PoolBarrier` (layer 30) that stops you walking into the water but lets the teleport ray pass | everywhere, `Grounds/Pools/Pool_0x/PoolBarrier` |
 
 **Controls (right or left controller):** **Grip** = grab (doors, book). **Trigger** = press buttons. **Thumbstick** = move, turn and teleport (the default XR Interaction Toolkit bindings, in `XRI Default Input Actions`).
 

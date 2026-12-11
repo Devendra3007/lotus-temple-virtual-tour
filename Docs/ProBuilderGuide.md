@@ -91,7 +91,7 @@ The original brief for this part, kept for reference: a plain placeholder podium
 
 Look at the two photos first: [the hall](../Assets/LotusTemple/Reference/Interior_Hall.jpg) and [the skylight](../Assets/LotusTemple/Reference/Interior_Skylight.jpg). They are also in `Assets/LotusTemple/Reference`.
 
-**Already built (don't redo these).** Teammate 1 made the hall shell as one object group, `TempleInterior`:
+**Already built (don't redo these).** Teammate 1 made the hall shell as one object group, `Temple > TempleInterior` (its shell parts are in `Shell`, its lights in `Lights`):
 
 | Object | What it is |
 |---|---|
@@ -131,7 +131,7 @@ The temple has three petal types, each a prefab in `Assets/LotusTemple/Prefabs`.
 | `OuterPetalRoot` | about 19 m wide, 25 m tall, leaning 15.6 m toward the centre | The middle layer. It sits between two entrance hoods |
 | `InnerPetalRoot` | about 13 m wide, 34 m tall, leaning 13 m toward the centre | The tallest layer. The bottom four rows are narrow, so a pointed arch opens between neighbours at every door |
 
-**How the rings are placed.** Each ring (`OuterRing`, `InnerRing`, `EntranceRing`) is an empty object at `(0, 3, 0)` that holds nine empty `Slot_n` objects. Each slot holds one petal prefab.
+**How the rings are placed.** Each ring (`Temple > Petals > OuterRing`, `InnerRing`, `EntranceRing`) is an empty object at `(0, 3, 0)` that holds nine empty `Slot_n` objects. Each slot holds one petal prefab.
 
 | Ring | Slot Y rotations | Petal local position | Petal local Y rotation |
 |---|---|---|---|
@@ -194,9 +194,10 @@ All of this sits outside the temple's own objects, so it won't get in the way of
 |---|---|
 | `Temple_Sky` (material) | A procedural sky, set as the scene's skybox. The sun in the sky is the scene's Directional Light |
 | Fog | Soft exponential haze (density 0.0021, pale blue-grey). It fades the far trees into the distance. Change it in `Window > Rendering > Lighting > Environment` |
-| `Surroundings > Surroundings_Far` | `FarGround`, a huge green-brown ground sitting 0.25 m under the white plane, so the horizon isn't empty, and `TreeLine_Far`, a ragged tree-line ring at 520 m |
-| `Surroundings > Trees_Near` | 85 trees in a ring at 112 to 132 m. There is a gap in front of the player start so the first view is clear. Teammate 2's garden and paths must stay inside about 105 m |
-| `Surroundings > Trees_Mid` | 110 larger trees between 150 and 330 m |
+| `Grounds > Surroundings > Surroundings_Far` | `FarGround`, a huge green-brown ground sitting 0.25 m under the white plane, so the horizon isn't empty, and `TreeLine_Far`, a ragged tree-line ring at 520 m |
+| `Grounds > Surroundings > Trees_Near` | 85 trees. Since the boundary wall was added, 55 stand in a belt just outside the wall and 30 just inside it. Keep clear of the paths |
+| `Grounds > Surroundings > Trees_Mid` | 110 larger trees: 70 in a second belt 12 to 22 m outside the wall and 40 in clusters on the lawn |
+| `Grounds > Surroundings > Boundary` | The wall (about 164 m by 200 m, with gate openings at the front and on the east side), its gate pillars, and `Barriers`: invisible 40 m-high colliders on the wall line so the player and the teleport ray cannot leave the grounds |
 | `Ambience` | Two looping sounds (`Assets/LotusTemple/Audio`): wind, leaves and birds outside, and a very quiet hall tone. The `AmbienceMixer` script (`Assets/LotusTemple/Scripts`) fades between them depending on how far the player is from the temple centre (hall inside 15 m, outdoors beyond 26 m) |
 
 Tree prefabs are `Tree_Neem`, `Tree_Spread` and `Tree_Tall` in `Assets/LotusTemple/Prefabs`. The sounds were generated for this project, so there is nothing to credit. The sound files use Git LFS like the other large files.
@@ -211,9 +212,9 @@ Done in `TempleScene` and in the shared material/prefab files, so Teammate 2 get
 |------|-------|
 | Softer colours and macro (large-scale) texture variation on grass, paths, podium, water | `Grounds/Materials/*` plus `Textures/Grass_Macro.png`, `Stone_Macro.png` |
 | Leaf-card trees and bushes (alpha-clipped cards on a trunk and a dark core) | `Grounds/Prefabs/Tree`, `Tree_Ashoka`, `Bush`; `Prefabs/Tree_Neem`, `Tree_Spread`, `Tree_Tall`; meshes in `Meshes/`; `Leaf_Cards*.mat`, `Tree_Core.mat` |
-| Path kerbs (generated from the path outlines where a path meets grass) | `GroundsDetail/Path_Kerbs`, mesh `Meshes/Path_Kerbs.asset` |
-| Clipped hedges and 4 flower beds along the main walkway | `GroundsDetail2/Hedge_*`, `Bed_*`; textures `Blossom_Cards.png` |
-| Park benches, litter bins, drinking fountains | prefabs `ParkBench`, `LitterBin`, `DrinkingFountain`; placed in `GroundsDetail` and `GroundsDetail2` |
+| Path kerbs (generated from the path outlines where a path meets grass) | `Grounds/Paths/Path_Kerbs`, mesh `Meshes/Path_Kerbs.asset` |
+| Clipped hedges and 4 flower beds along the main walkway | `Grounds/Garden/Hedges_And_Beds/Hedge_*`, `Bed_*`; textures `Blossom_Cards.png` |
+| Park benches, litter bins, drinking fountains | prefabs `ParkBench`, `LitterBin`, `DrinkingFountain`; placed in `Grounds/Furniture` |
 | Lamp globe glow | `Grounds/Materials/Lamp_Glow.mat` (emissive, not baked) |
 | Slow water shimmer | script `Scripts/WaterScroll.cs` on `Pool_Water` in `Pool_01.prefab` |
 
@@ -231,7 +232,7 @@ The project is built for PC VR (Windows, OpenXR), not standalone Quest. A Quest 
 ## 11. HDRI sky and water reflections (Teammate 1)
 
 - **Sky:** `Materials/Temple_Sky_HDRI.mat` (Skybox/Panoramic) uses `Assets/LotusTemple/Sky/Sky_Kloofendal_38d_4k.hdr`, a CC0 sky from Poly Haven (see `LICENSE.txt` in that folder). Its sun is at 38 degrees elevation, the same as our baked sun, and the material's Rotation (99.2) lines the HDRI sun up with our light. Mipmaps are off on purpose: with mipmaps a thin line shows where the panorama wraps around. The old procedural sky `Temple_Sky.mat` is kept in case you want to go back (Window > Rendering > Lighting > Skybox Material).
-- **Water:** `Grounds/Materials/Pool_Water.mat` is now darker turquoise, very glossy (smoothness 0.94) and uses its ripple normal map. `Scripts/WaterScroll.cs` slides the ripples. There are 9 baked reflection probes under `WaterReflections` (one per pool, box projected) so the water mirrors the sky and surroundings. All scenery has the "Reflection Probe Static" flag so it shows up in them. Re-bake (Lighting window) after moving pools or big scenery.
+- **Water:** `Grounds/Materials/Pool_Water.mat` is now darker turquoise, very glossy (smoothness 0.94) and uses its ripple normal map. `Scripts/WaterScroll.cs` slides the ripples. There are 9 baked reflection probes under `Lighting/Probes/WaterReflections` (one per pool, box projected) so the water mirrors the sky and surroundings. All scenery has the "Reflection Probe Static" flag so it shows up in them. Re-bake (Lighting window) after moving pools or big scenery.
 
 ## 12. Photographic surface textures (Teammate 1)
 
