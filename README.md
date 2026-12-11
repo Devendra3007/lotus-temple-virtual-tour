@@ -4,6 +4,7 @@
 **Authors:** Devendra Natekar, Andreea Gherman, Livia
 **Unity version:** 6000.0.61f1 (Unity 6, URP, ProBuilder)
 **Scene:** `Assets/Scenes/TempleScene.unity`. 1 Unity unit = 1 metre.
+**Play it:** https://play.unity.com/en/games/975862f6-341c-44ae-ac91-b20ddf67f673/lotusweb
 
 > The environment, the walking player and the settings are built. The doors, the prayer book and the tour map are being written by the group. Sections marked **TODO** are filled in as they are built.
 
