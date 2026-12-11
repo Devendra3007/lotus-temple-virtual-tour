@@ -76,9 +76,9 @@ The inside photos can't be traced. Keep them open beside Unity and copy by eye.
 
 ## 3. Grounds (Teammate 2)
 
-**Status:** Teammate 2's grounds (commit "Teammate 2 work: grounds", scene `Teammate2Work`) are now in `TempleScene` under `Grounds`: `Podium` (a ring from radius 32.3 to 40, top at Y = 3), `Stairs` (9 sets), `Pools` (9), `Paths`, `Garden` (`Grass`, `Trees`, `Bushes`), `LampPosts`, `SignBoards` and `Balustrades`. Teammate 1 added a **Teleportation Area** to the podium, grass, stairs and paths, marked them static for baking, and generated their lightmap UVs. `Podium_Placeholder` now fills only the middle (radius 32.4, top 1 cm below the ring) and `MainSteps_Placeholder` and the old white ground `Plane` are switched off. Keep working in `Teammate2Work` and tell Teammate 1 when something changes, so it can be copied over again.
+**Status:** Teammate 2's grounds (commit "Teammate 2 work: grounds", scene `Teammate2Work`) are now in `TempleScene` under `Grounds`: `Podium` (a ring from radius 32.3 to 40, top at Y = 3), `Stairs` (9 sets), `Pools` (9), `Paths`, `Garden` (`Grass`, `Trees`, `Bushes`), `LampPosts`, `SignBoards` and `Balustrades`. Teammate 1 marked the podium, grass, stairs and paths static for baking, and generated their lightmap UVs. `Podium_Placeholder` now fills only the middle (radius 32.4, top 1 cm below the ring) and `MainSteps_Placeholder` and the old white ground `Plane` are switched off. Keep working in `Teammate2Work` and tell Teammate 1 when something changes, so it can be copied over again.
 
-The original brief for this part, kept for reference: a plain placeholder podium (a round disc) and one flight of steps at the main entrance. The podium top stays at `Y = 3`. Anything the player should be able to teleport onto needs a collider and a **Teleportation Area**.
+The original brief for this part, kept for reference: a plain placeholder podium (a round disc) and one flight of steps at the main entrance. The podium top stays at `Y = 3`. Anything the player should be able to walk on needs a collider.
 
 1. **Podium:** use **New PolyShape** to trace the red platform around the petals on the top-view photo, following the rounded edges of the pools. Give it a height of 3 with its base on `Y = 0`.
 2. **Steps:** New Shape > **Stairs**, 3 m high, step count 15 to 20 (the placeholder uses 17). Use the ring trick for all nine sides.
@@ -102,7 +102,7 @@ Look at the two photos first: [the hall](../Assets/LotusTemple/Reference/Interio
 | `Aisle_Runners` | Nine darker floor strips, 1.6 m wide, from the middle out to each door (0, 40, 80 ... 320). They mark the 2 m aisles. They are baked, so they are marked static |
 | `Seating` | 81 benches in nine blocks (`Block_1` to `Block_9`) between the aisles, in six curved rows (radius 7 to 12.5 m) facing the centre, with open floor in the middle and a walkway round the wall. Every bench is the `Bench` prefab (`Assets/LotusTemple/Prefabs`): 2.4 m long, with an open slatted back, legs and rails, and the `Bench_Wood` material. The benches are not static, so the light probes light them, and they have no colliders. Each bench uses one of four wood materials (`Bench_Wood`, `Bench_Wood_Dark`, `Bench_Wood_Honey`, `Bench_Wood_Worn`), and 12 benches carry a `PrayerBook_n` (the `Book` prefab with a coloured cover) |
 | `Hall_Glass`, `Hall_GlassFrames` | Transparent glass and dark bronze frames filling the nine arches (vertical bars every metre, crossbars at 5.5, 8.5 and 11.5 m). No colliders |
-| `Hall_Doors` | `Door_1` to `Door_9`: a double door (two 1 m leaves, `Leaf_Left` and `Leaf_Right`) in each arch, closed. The pivot of each leaf is at its hinge, ready for a grab or push interaction |
+| `Hall_Doors` | `Door_1` to `Door_9`: a double door (two 1 m leaves, `Leaf_Left` and `Leaf_Right`) in each arch, closed. The pivot of each leaf is at its hinge, ready for the door-opening script |
 | `Hall_Ledges` | Low marble ledges (static, baked) either side of each door |
 | `Props_Vases`, `Props_Plants` | 25 vases and 10 potted plants on the ledges, placed with random spacing, rotation and size. Five vase prefabs (`Vase`, `Vase_Tall`, `Vase_Bowl`, `Vase_Urn`, `Vase_Orange`) and four plant prefabs (`Plant`, `Plant_Palm`, `Plant_Fern`, `Plant_Snake`) in `Assets/LotusTemple/Prefabs`. The benches are also nudged by a few centimetres and under a degree so the rows aren't perfect |
 | `ReadingStand_Group` | The wooden `ReadingStand` prefab with a plain blank `Book` on it, by the wall between two arches. No pulpit, no text |
@@ -110,11 +110,11 @@ Look at the two photos first: [the hall](../Assets/LotusTemple/Reference/Interio
 
 To change the look of all the benches, double-click `Bench.prefab` and edit it in Prefab Mode. To add or move a bench, drag the prefab into a `Block_n` object. Keep it more than 1 m from an aisle centre line (so the aisles stay 2 m wide) and inside 13 m of the centre.
 
-The shell has **no collider on purpose**, so it never blocks teleporting. Keep it that way for anything the player might walk into or past. Don't move or scale the dome: it was fitted to the petals. If you must change it, tell Teammate 1.
+The shell has **no collider on purpose**, so it never traps the player. Keep it that way for anything the player might walk into or past. Don't move or scale the dome: it was fitted to the petals. If you must change it, tell Teammate 1.
 
 **Still to build** (all inside the hall, floor top at `Y = 3.2`, keep everything within radius 13 m of the centre so it clears the dome):
 
-1. **Floor:** replace `HallFloor_Placeholder` (a round disc, radius 17, 0.2 m tall) with your own. A pale marble with a darker pattern is fine. Keep its top at `Y = 3.2` and keep the collider and **Teleportation Area** components.
+1. **Floor:** replace `HallFloor_Placeholder` (a round disc, radius 17, 0.2 m tall) with your own. A pale marble with a darker pattern is fine. Keep its top at `Y = 3.2` and keep the collider.
 2. **Better marble:** the floor material could use a larger, veined marble texture.
 
 The glass walls, doors, ledges, vases, plants, reading stand and lamps are already built (table above).
@@ -154,24 +154,23 @@ This puts the entrance hoods and doors at 0, 40, 80 ... 320, and the outer and i
 
 **Check the outside faces the right way.** The outside of every petal must be its **front** face. If it is not, the baked lighting (section 7) makes the outside look dark grey. Select the petal in ProBuilder, switch to Face mode, select all faces and press `Alt+N` (Flip Face Normals).
 
-## 6. Making things work in VR (Teammate 1)
+## 6. Making things walkable (Teammate 1)
 
-- **Walkable floor:** the object needs a collider. Add a **Teleportation Area** component and set its **Interaction Layer Mask** to `Teleport`. The ground plane, `Podium_Placeholder` and `HallFloor_Placeholder` already have both. To copy the settings, add the component, then use the three dots menu on a working one and **Copy Component**, then **Paste Component Values** on the new one.
-- **No colliders on the temple itself:** the petals and `Hall_DomeShell` have no colliders on purpose, so a teleport ray passes through them and a player can't get stuck. Only floors and steps get colliders.
+- **Walkable floor:** the object needs a collider so the player can stand on it. The ground plane, `Podium_Placeholder`, `HallFloor_Placeholder` and the steps already have one.
+- **Temple walls:** the petals and `Hall_DomeShell` have no colliders yet, so a walking player would pass through them. Add colliders where the player should be stopped, and tell Teammate 1 first.
 - **Doors:** the nine doorways are clear. A person-sized capsule walked in along each door line from outside to the centre in a test, and only stopped at the 0.2 m rim of the hall floor. Don't add anything solid in a doorway, and keep the aisle from each door to the middle open.
-- **Grabbable object:** add a **Box Collider**, then **XR Grab Interactable**.
-- **Testing without a headset:** import **XR Interaction Simulator** from the Package Manager (XR Interaction Toolkit > Samples), then enable it in Project Settings under XR Interaction Toolkit.
+- **Things the player can open:** the object needs a collider so the crosshair can hit it. See `Docs/ScriptingStructure.md`.
 
 ## 7. Baked lighting (Teammate 1 only)
 
-The temple's light and shadows are baked into a lightmap, so they cost almost nothing on the headset. **Only Teammate 1 bakes.** Everyone else builds their part and leaves lighting alone.
+The temple's light and shadows are baked into a lightmap, so they cost almost nothing when the scene runs. **Only Teammate 1 bakes.** Everyone else builds their part and leaves lighting alone.
 
 **What is set up**
 
 - Settings are in `Assets/LotusTemple/Lighting/TempleLighting.lighting`: the CPU lightmapper, 4 texels per metre, lightmaps up to 1024. A bake takes under a minute at these settings.
 - The sun and the hall lights are set to **Baked**. The glowing skylight (`Skylight_Glass`, `Medallion_Gold`) lights the hall because its material emission is baked.
 - The petals, podium, steps, hall floor, dome, ribs, skylight and ground plane are marked **Contribute GI**. The ground is baked at low detail so it doesn't use up the lightmap.
-- `TempleLightProbes` holds 94 light probes in the hall and on the podium. They light things that move, such as hands and controllers. `OuterLightProbes` holds 240 more in rings out to 340 m, which light the trees.
+- `TempleLightProbes` holds 94 light probes in the hall and on the podium. They light things that move, such as the doors and the book. `OuterLightProbes` holds 240 more in rings out to 340 m, which light the trees.
 - `Hall_ReflectionProbe` is a baked reflection probe inside the hall, so the brass and bronze don't look black. Outside, reflections come from the sky (`Temple_Sky`).
 - To make the hall and the bounced light brighter, the bake uses Indirect Scale 1.5, Albedo Boost 1.3 and a short ambient-occlusion distance (0.8 m).
 - The old white ground plane is switched off. Teammate 2's `Grass` is the ground now, baked at low detail (Scale in Lightmap 0.15).
@@ -197,7 +196,7 @@ All of this sits outside the temple's own objects, so it won't get in the way of
 | `Grounds > Surroundings > Surroundings_Far` | `FarGround`, a huge green-brown ground sitting 0.25 m under the white plane, so the horizon isn't empty, and `TreeLine_Far`, a ragged tree-line ring at 520 m |
 | `Grounds > Surroundings > Trees_Near` | 85 trees. Since the boundary wall was added, 55 stand in a belt just outside the wall and 30 just inside it. Keep clear of the paths |
 | `Grounds > Surroundings > Trees_Mid` | 110 larger trees: 70 in a second belt 12 to 22 m outside the wall and 40 in clusters on the lawn |
-| `Grounds > Surroundings > Boundary` | The wall (about 164 m by 200 m, with gate openings at the front and on the east side), its gate pillars, and `Barriers`: invisible 40 m-high colliders on the wall line so the player and the teleport ray cannot leave the grounds |
+| `Grounds > Surroundings > Boundary` | The wall (about 164 m by 200 m, with gate openings at the front and on the east side), its gate pillars, and `Barriers`: invisible 40 m-high colliders on the wall line so the player cannot leave the grounds |
 | `Ambience` | Two looping sounds (`Assets/LotusTemple/Audio`): wind, leaves and birds outside, and a very quiet hall tone. The `AmbienceMixer` script (`Assets/LotusTemple/Scripts`) fades between them depending on how far the player is from the temple centre (hall inside 15 m, outdoors beyond 26 m) |
 
 Tree prefabs are `Tree_Neem`, `Tree_Spread` and `Tree_Tall` in `Assets/LotusTemple/Prefabs`. The sounds were generated for this project, so there is nothing to credit. The sound files use Git LFS like the other large files.
@@ -220,13 +219,13 @@ Done in `TempleScene` and in the shared material/prefab files, so Teammate 2 get
 
 Notes: the podium wall is made of flat facets, so a round coping band cuts through it (tried and removed). The stairs sit about 2.5 degrees (about 1.8 m) off the hall door lines. The new props have no colliders yet.
 
-## 10. PC VR target (Teammate 1)
+## 10. Web (WebGL) target (Teammate 1)
 
-The project is built for PC VR (Windows, OpenXR), not standalone Quest. A Quest connected with Link, Air Link or Virtual Desktop works.
+The project is built for the web with Unity's WebGL build.
 
-- Build target: Windows. `TempleScene` is the first (and only enabled) scene in Build Settings.
-- Quality level: use **Ultra** (the editor is set to it; Windows builds already default to it). Ultra uses `Settings/Project Configuration/Quality URP Config` with the Standalone renderer: HDR, 4-cascade real-time shadows to 70 m (4096 map), and screen-space ambient occlusion.
-- Post-processing: `PostProcessVolume` in the scene uses `Lighting/Temple_PostProcess.asset` (ACES tonemapping, colour grading, bloom). The Low/Very Low levels and the Android renderer have post-processing off, so it will not show there.
+- Build target: Web. `TempleScene` is the first (and only enabled) scene in Build Settings.
+- Quality level: WebGL uses level 3 (High), which falls back to `Settings/Project Configuration/Performance URP Config`: HDR off, real-time shadows only to 2.5 m, no extra real-time lights. The editor view uses Ultra (`Quality URP Config`: HDR, shadows to 70 m), so the web build will look a little different. We check this in the first browser test.
+- Post-processing: `PostProcessVolume` in the scene uses `Lighting/Temple_PostProcess.asset` (colour grading, bloom). It also runs in the web build, but without HDR the bloom and lamp glow look different.
 - Lighting: the sun is **Mixed** with the **Shadowmask** bake mode. Static objects keep their baked shadows. Trees, props, hedges and other non-static objects now cast real-time shadows. The hall lights stay Baked. Re-bake after moving static objects.
 
 ## 11. HDRI sky and water reflections (Teammate 1)

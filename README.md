@@ -10,7 +10,7 @@
 ## Locomotion
 
 **TODO (group):** the chosen technique and why, in 2-3 lines.
-Today the scene has a placeholder player rig from the XR Interaction Toolkit samples, which the group is replacing with a WASD and mouse player.
+Today the scene only has a fixed camera at the start point. The group is adding a WASD and mouse player.
 
 ## Interaction
 
@@ -42,6 +42,5 @@ The team chose what to build, gave the instructions, tested every change and dec
 | Sky HDRI `Sky_Kloofendal_38d_4k.hdr` | Greg Zaal, [Poly Haven](https://polyhaven.com/a/kloofendal_38d_partly_cloudy_puresky) | CC0 |
 | PBR textures: marble_01, red_sandstone_pavement, red_sandstone_wall, floor_tiles_02, grass_ground (`Assets/LotusTemple/Textures/PBR`) | [Poly Haven](https://polyhaven.com) | CC0 |
 | Reference photos (editor only, not in the build): 4 Wikimedia Commons photos | see [Docs/Credits.md](Docs/Credits.md) | CC BY-SA 4.0 / CC BY 4.0 |
-| XR Interaction Toolkit starter rig (`Assets/Samples`) | Unity Technologies, package samples | Unity package licence |
 
 The structural prefabs (petals, podium, steps, walls, doors, benches, lamp posts) were modelled for this project. The sound files and the remaining textures were generated for this project.

@@ -2,7 +2,7 @@
 
 ## Reference photos
 
-Used only as modelling guides in the editor. They are not included in the headset build. All were downloaded from Wikimedia Commons at reduced size, otherwise unchanged.
+Used only as modelling guides in the editor. They are not included in the build. All were downloaded from Wikimedia Commons at reduced size, otherwise unchanged.
 
 | File | Original | Author | Licence |
 |---|---|---|---|
