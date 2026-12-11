@@ -27,10 +27,7 @@ public class SettingsMenu : MonoBehaviour
         {
             bool open = !panel.activeSelf;
             panel.SetActive(open);
-
-            // pause walking and looking
-            movement.enabled = !open; 
-            look.enabled = !open;
+            look.enabled = !open;    // pause walking and looking
 
             if (open)
             {
@@ -39,6 +36,21 @@ public class SettingsMenu : MonoBehaviour
             else
             {
                 Cursor.lockState = CursorLockMode.Locked;
+            }
+        }
+
+        // panel open: hold the right mouse button to look around to test the sensitivity changes
+        if (panel.activeSelf)
+        {
+            if (Input.GetMouseButtonDown(1))
+            {
+                look.enabled = true;
+                Cursor.lockState = CursorLockMode.Locked;
+            }
+            if (Input.GetMouseButtonUp(1))
+            {
+                look.enabled = false;
+                Cursor.lockState = CursorLockMode.None;
             }
         }
     }
