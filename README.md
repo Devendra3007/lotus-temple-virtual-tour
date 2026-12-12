@@ -35,6 +35,7 @@ The verb is **open**. Look at a door, the prayer book or the tour map within 3 m
 | E | Open or close the object you look at |
 | Esc | Close the last thing you opened |
 | Q | Open or close the settings |
+| M | Open or close the tour map |
 
 ## Use of generative AI
 
