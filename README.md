@@ -6,7 +6,7 @@
 **Scene:** `Assets/Scenes/TempleScene.unity`. 1 Unity unit = 1 metre.
 **Play it:** https://play.unity.com/en/games/975862f6-341c-44ae-ac91-b20ddf67f673/lotusweb
 
-> The environment, the walking player and the settings are built. The doors, the prayer book and the tour map are being written by the group. Sections marked **TODO** are filled in as they are built.
+> The environment, the walking player, the settings and the tour map are built. The doors and the prayer book are being written by the group. Sections marked **TODO** are filled in as they are built.
 
 ## Locomotion
 
@@ -15,14 +15,15 @@ Walk speed and mouse sensitivity can be changed in the settings panel.
 
 ## Interaction
 
-The verb is **open**. Look at a door, the prayer book or the tour map within 3 metres: it glows and a hint appears ("E: open door"). Press **E** to open it, and **E** again or **Esc** to close it.
-**TODO (group):** what each of the three objects does when opened.
+The verb is **open**. Look at a door or the prayer book within 3 metres: it glows and a hint appears ("E: open door"). Press **E** to open it, and **E** again or **Esc** to close it.
+**TODO (group):** what the door and the prayer book do when opened.
 
 ## Interface
 
 - **Crosshair** in the centre of the screen shows what you are aiming at. Its size and colour can be changed in the settings.
 - **Hint line** at the bottom of the screen says what you can do with the object you look at ("E: open door").
-- **"Press Q to open settings"** at the top-left. The settings panel has walk speed, mouse sensitivity, and crosshair size and colour, with a preview.
+- **"Press Q for settings, M for the map"** at the top-left. The settings panel has walk speed, mouse sensitivity, and crosshair size and colour, with a preview.
+- **Tour map** (**M**): the 8 tour stops and a map with a "you are here" dot. Teleport to a stop, or follow arrows on the ground to it.
 - **Information plaques** at 8 tour stops and a **tour map board** near the start say where you are.
 **TODO (group):** the area name that appears when entering a hall.
 

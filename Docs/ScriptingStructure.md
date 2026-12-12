@@ -1,12 +1,12 @@
 # How our interaction scripts fit together
 
-Our verb is **open**: doors, the prayer book, and the tour map. Each of us builds one, and they all work the same way.
+Our verb is **open**: doors and the prayer book. Each of us builds one, and they all work the same way.
 
 ## Your part
 
 - **Andreea:** the 9 hall doors. In the scene they are under `Temple/TempleInterior/Hall_Doors`, named `Door_1` to `Door_9`. Write `Door`, so each door opens when the player presses E and closes again. Put it on each `Door_n`, not on the leaves. `Door_1` is left open for now, so visitors can walk into the hall. Before you start, set `Leaf_Left` and `Leaf_Right` of `Door_1` back to Rotation Y = 0 (closed).
 - **Livia:** the prayer book. In the scene it is `Temple/TempleInterior/ReadingStand_Group/PrayerBook`. The book is already open on its stand, but its text is too small to read. Write `BookPanel`, so pressing E shows a large reading panel with the book's text, and closing hides it.
-- **Devendra:** the player, the settings, `Interactor` and `Interactable` (done), and the tour map (optional).
+- **Devendra:** the player, the settings, `Interactor` and `Interactable`, and the tour map (all done).
 
 ## Getting started
 
@@ -35,7 +35,7 @@ This is a template. It handles the glow and the hint, and it remembers if the ob
 **`HUDCanvas`** (in the scene, already built)
 The crosshair, the hint box and the "Press Q to open settings" label. You don't need to touch it to make an object interactable. The hint appears by itself.
 
-**Your own script** (`Door`, `BookPanel`, `TourMap`)
+**Your own script** (`Door`, `BookPanel`)
 Start it like this:
 
 ```csharp
