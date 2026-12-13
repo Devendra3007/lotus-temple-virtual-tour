@@ -16,6 +16,10 @@ public class BookPanel : Interactable
 
     public override string Hint()
     {
-        return "E: open the " + label;
+        if (isOpen)
+        {
+            return $"E: close the {label}";
+        }
+        return $"E: open the {label}";
     }
 }

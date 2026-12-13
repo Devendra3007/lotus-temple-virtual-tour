@@ -48179,11 +48179,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!1 &1199754174 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 7690896758887102713, guid: 4761ba2cfb599c448b805ac427ab5477, type: 3}
-  m_PrefabInstance: {fileID: 9212985615906535834}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1201484399
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -62073,8 +62068,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Aim at the book and squeeze the grip to pick it up. Hold it up to read.
-    Let go over the stand to put it back.
+  m_text: Aim at the book and press E to read it, press  E again to let it go
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -108073,6 +108067,7 @@ GameObject:
   - component: {fileID: 435920843738940393}
   - component: {fileID: 1371335145075187377}
   - component: {fileID: 8001746206716279634}
+  - component: {fileID: 8001746206716279635}
   m_Layer: 0
   m_Name: Stand
   m_TagString: Untagged
@@ -112500,6 +112495,27 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6767764748949704457}
   m_Mesh: {fileID: 4300000, guid: 1132a7d340ccf774cbf8125eb27c02b2, type: 2}
+--- !u!65 &8001746206716279635
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6767764748949704457}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.55000055, y: 1.1589477, z: 0.55000067}
+  m_Center: {x: 0, y: 0.5794739, z: 0}
 --- !u!23 &8028259587141041972
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -113958,6 +113974,10 @@ PrefabInstance:
     - target: {fileID: 3207891402353612440, guid: b18634a6c05774ef29ded7f7dbf7654b, type: 3}
       propertyPath: m_Name
       value: BookPanelUI
+      objectReference: {fileID: 0}
+    - target: {fileID: 3207891402353612440, guid: b18634a6c05774ef29ded7f7dbf7654b, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8792335825653219894, guid: b18634a6c05774ef29ded7f7dbf7654b, type: 3}
       propertyPath: m_Pivot.x
@@ -120070,27 +120090,21 @@ Transform:
   - {fileID: 435920843738940393}
   m_Father: {fileID: 2067855834}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!65 &8771594661088033886
-BoxCollider:
+--- !u!114 &8771594661088033886
+MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 929388729751843555}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.55000055, y: 1.1589477, z: 0.55000067}
-  m_Center: {x: 0, y: 0.5794739, z: 0}
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b17709736c14041019c8d13647c693c0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  label: prayer book
+  glowColor: {r: 0.5, g: 0.38, b: 0.12, a: 1}
+  panel: {fileID: 26771272}
 --- !u!4 &8793499524545772227
 Transform:
   m_ObjectHideFlags: 0
@@ -120616,21 +120630,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 188010025723913087, guid: 4761ba2cfb599c448b805ac427ab5477, type: 3}
   m_PrefabInstance: {fileID: 9212985615906535834}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &8830957661004189782
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1199754174}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b17709736c14041019c8d13647c693c0, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  label: prayer book
-  glowColor: {r: 0.5, g: 0.38, b: 0.12, a: 1}
-  panel: {fileID: 26771272}
 --- !u!4 &8830957661310570506
 Transform:
   m_ObjectHideFlags: 0
@@ -121566,14 +121565,12 @@ PrefabInstance:
       propertyPath: m_Name
       value: PrayerBook
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 8908087453518098733, guid: 4761ba2cfb599c448b805ac427ab5477, type: 3}
     m_RemovedGameObjects:
     - {fileID: 2941471665769827444, guid: 4761ba2cfb599c448b805ac427ab5477, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 7690896758887102713, guid: 4761ba2cfb599c448b805ac427ab5477, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 8830957661004189782}
     - targetCorrespondingSourceObject: {fileID: 4340475396418046387, guid: 4761ba2cfb599c448b805ac427ab5477, type: 3}
       insertIndex: -1
       addedObject: {fileID: 0}
