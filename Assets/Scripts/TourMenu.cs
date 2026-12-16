@@ -5,7 +5,6 @@ using UnityEngine.UI;
 public class TourMenu : MonoBehaviour
 {
     public GameObject panel;
-    public GameObject settingsPanel;
     public Button[] stopButtons; // the 8 rows in the list
     public Button[] stopDots;    // the 8 numbered dots on the map
     public Button teleportButton;
@@ -34,7 +33,7 @@ public class TourMenu : MonoBehaviour
 
     private void Update()
     {
-        if (Input.GetKeyDown(KeyCode.M) && !settingsPanel.activeSelf)
+        if (Input.GetKeyDown(KeyCode.M) && Panels.CanUse(panel))
         {
             Show(!panel.activeSelf);
         }
@@ -61,6 +60,7 @@ public class TourMenu : MonoBehaviour
 
     private void Show(bool open)
     {
+        Panels.open = open ? panel : null;
         panel.SetActive(open);
         look.enabled = !open;
         movement.enabled = !open;

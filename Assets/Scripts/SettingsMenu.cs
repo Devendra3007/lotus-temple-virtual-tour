@@ -11,7 +11,6 @@ public class SettingsMenu : MonoBehaviour
     public Slider sensitivitySlider;
     public PlayerMovement movement;
     public MouseLook look;
-    public GameObject tourMenu;
 
     private void Start()
     {
@@ -24,10 +23,11 @@ public class SettingsMenu : MonoBehaviour
 
     private void Update()
     {
-        if (Input.GetKeyDown(KeyCode.Q) && !tourMenu.activeSelf)
+        if (Input.GetKeyDown(KeyCode.Q) && Panels.CanUse(panel))
         {
             bool open = !panel.activeSelf;
             panel.SetActive(open);
+            Panels.open = open ? panel : null;
             look.enabled = !open;    // pause walking and looking
             movement.enabled = !open;
 

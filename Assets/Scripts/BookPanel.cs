@@ -10,12 +10,14 @@ public class BookPanel : Interactable
     {
         if (panel != null) panel.SetActive(true);
         SetPlayerControl(false);
+        Panels.open = panel;
     }
 
     protected override void OnClose()
     {
         if (panel != null) panel.SetActive(false);
         SetPlayerControl(true);
+        Panels.open = null;
     }
 
     private void SetPlayerControl(bool on)
