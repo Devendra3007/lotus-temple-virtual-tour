@@ -4,6 +4,7 @@ public class MouseLook : MonoBehaviour
 {
     public float sensitivity = 2f;
     public Transform player;
+    public GameObject clickPrompt; // "Click the screen to look around"
     float xRotation;
 
     private void Start()
@@ -13,6 +14,9 @@ public class MouseLook : MonoBehaviour
 
     private void Update()
     {
+        // the browser only gives the mouse back on a click, so ask the player to click
+        clickPrompt.SetActive(Cursor.lockState != CursorLockMode.Locked && Panels.open == null);
+
         // Click the game screen to grab mouse again
         if (Input.GetMouseButtonDown(0))
         {
