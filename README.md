@@ -43,7 +43,7 @@ The verb is **open**. Look at a door or the prayer book within 3 metres: it glow
 We used **Claude Code** (Anthropic's AI coding assistant, running Claude models), connected to the Unity Editor. It was used for:
 
 - building and editing the scene through the editor: placing objects, materials, colliders, lighting and post-processing, the information boards;
-- writing the scripts in `Assets/LotusTemple/Scripts` (`AmbienceMixer`, `WaterScroll`);
+- writing the scripts in `Assets/Scripts` (`AmbienceMixer`, `WaterScroll`);
 - generating the sound files and the textures that are not from Poly Haven, using Python scripts it wrote, and the picture on each information plaque (a screenshot of the scene).
 
 The team chose what to build, gave the instructions, tested every change and decided what to keep.
