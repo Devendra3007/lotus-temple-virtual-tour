@@ -2838,6 +2838,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 54667842}
+  - component: {fileID: 54667843}
   m_Layer: 0
   m_Name: Door_4
   m_TagString: Untagged
@@ -2862,6 +2863,24 @@ Transform:
   - {fileID: 1088005078}
   m_Father: {fileID: 2066299537}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &54667843
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 54667841}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6b6fb806049854166b425f5d8c6302df, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  label: door
+  glowColor: {r: 0.5, g: 0.38, b: 0.12, a: 1}
+  leftLeaf: {fileID: 2139138567}
+  rightLeaf: {fileID: 1088005078}
+  openAngle: 90
+  swingTime: 1
 --- !u!1 &55941710
 GameObject:
   m_ObjectHideFlags: 0
@@ -17830,6 +17849,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 440479034}
+  - component: {fileID: 440479035}
   m_Layer: 0
   m_Name: Door_9
   m_TagString: Untagged
@@ -17854,6 +17874,24 @@ Transform:
   - {fileID: 1955442842}
   m_Father: {fileID: 2066299537}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &440479035
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 440479033}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6b6fb806049854166b425f5d8c6302df, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  label: door
+  glowColor: {r: 0.5, g: 0.38, b: 0.12, a: 1}
+  leftLeaf: {fileID: 170633681}
+  rightLeaf: {fileID: 1955442842}
+  openAngle: 90
+  swingTime: 1
 --- !u!1 &440574039
 GameObject:
   m_ObjectHideFlags: 0
@@ -18831,6 +18869,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 462614375}
+  - component: {fileID: 462614376}
   m_Layer: 0
   m_Name: Door_2
   m_TagString: Untagged
@@ -18855,6 +18894,24 @@ Transform:
   - {fileID: 823798637}
   m_Father: {fileID: 2066299537}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &462614376
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 462614374}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6b6fb806049854166b425f5d8c6302df, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  label: door
+  glowColor: {r: 0.5, g: 0.38, b: 0.12, a: 1}
+  leftLeaf: {fileID: 1392264322}
+  rightLeaf: {fileID: 823798637}
+  openAngle: 90
+  swingTime: 1
 --- !u!1001 &463148035
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -22892,6 +22949,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 557443058}
+  - component: {fileID: 557443059}
   m_Layer: 0
   m_Name: Door_5
   m_TagString: Untagged
@@ -22916,6 +22974,24 @@ Transform:
   - {fileID: 303953362}
   m_Father: {fileID: 2066299537}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &557443059
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 557443057}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6b6fb806049854166b425f5d8c6302df, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  label: door
+  glowColor: {r: 0.5, g: 0.38, b: 0.12, a: 1}
+  leftLeaf: {fileID: 317882533}
+  rightLeaf: {fileID: 303953362}
+  openAngle: 90
+  swingTime: 1
 --- !u!1 &558420948
 GameObject:
   m_ObjectHideFlags: 0
@@ -27256,6 +27332,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 661719589}
+  - component: {fileID: 661719590}
   m_Layer: 0
   m_Name: Door_6
   m_TagString: Untagged
@@ -27280,6 +27357,24 @@ Transform:
   - {fileID: 1997584007}
   m_Father: {fileID: 2066299537}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &661719590
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 661719588}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6b6fb806049854166b425f5d8c6302df, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  label: door
+  glowColor: {r: 0.5, g: 0.38, b: 0.12, a: 1}
+  leftLeaf: {fileID: 1919508188}
+  rightLeaf: {fileID: 1997584007}
+  openAngle: 90
+  swingTime: 1
 --- !u!1001 &662073859
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -28625,6 +28720,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 707219550}
+  - component: {fileID: 707219551}
   m_Layer: 0
   m_Name: Door_8
   m_TagString: Untagged
@@ -28649,6 +28745,24 @@ Transform:
   - {fileID: 499067196}
   m_Father: {fileID: 2066299537}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &707219551
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 707219549}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6b6fb806049854166b425f5d8c6302df, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  label: door
+  glowColor: {r: 0.5, g: 0.38, b: 0.12, a: 1}
+  leftLeaf: {fileID: 209369164}
+  rightLeaf: {fileID: 499067196}
+  openAngle: 90
+  swingTime: 1
 --- !u!1 &707481547
 GameObject:
   m_ObjectHideFlags: 0
@@ -31528,7 +31642,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 787794379}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: -0.7071068, z: 0, w: 0.7071068}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 1, y: 0.2, z: 14.267764}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -49340,6 +49454,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1210049357}
+  - component: {fileID: 1210049358}
   m_Layer: 0
   m_Name: Door_7
   m_TagString: Untagged
@@ -49364,6 +49479,24 @@ Transform:
   - {fileID: 757255650}
   m_Father: {fileID: 2066299537}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1210049358
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1210049356}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6b6fb806049854166b425f5d8c6302df, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  label: door
+  glowColor: {r: 0.5, g: 0.38, b: 0.12, a: 1}
+  leftLeaf: {fileID: 1846244248}
+  rightLeaf: {fileID: 757255650}
+  openAngle: 90
+  swingTime: 1
 --- !u!1 &1210693126
 GameObject:
   m_ObjectHideFlags: 0
@@ -54206,6 +54339,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1334717750}
+  - component: {fileID: 1334717751}
   m_Layer: 0
   m_Name: Door_3
   m_TagString: Untagged
@@ -54230,6 +54364,24 @@ Transform:
   - {fileID: 1361370269}
   m_Father: {fileID: 2066299537}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1334717751
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1334717749}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6b6fb806049854166b425f5d8c6302df, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  label: door
+  glowColor: {r: 0.5, g: 0.38, b: 0.12, a: 1}
+  leftLeaf: {fileID: 1679806976}
+  rightLeaf: {fileID: 1361370269}
+  openAngle: 90
+  swingTime: 1
 --- !u!1 &1336276043
 GameObject:
   m_ObjectHideFlags: 0
@@ -55127,7 +55279,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1354640340}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0.7071068, z: 0, w: 0.7071068}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -1, y: 0.2, z: 14.267764}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -66569,11 +66721,15 @@ MonoBehaviour:
   m_GameObject: {fileID: 1675265007}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 17961b09a9bc77648bb9cefb0c3042ff, type: 3}
+  m_Script: {fileID: 11500000, guid: 6b6fb806049854166b425f5d8c6302df, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   label: door
   glowColor: {r: 0.5, g: 0.38, b: 0.12, a: 1}
+  leftLeaf: {fileID: 1354640341}
+  rightLeaf: {fileID: 787794380}
+  openAngle: 90
+  swingTime: 1
 --- !u!1 &1679806975
 GameObject:
   m_ObjectHideFlags: 0
