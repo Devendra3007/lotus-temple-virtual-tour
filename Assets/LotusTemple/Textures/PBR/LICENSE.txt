@@ -3,4 +3,4 @@ red_sandstone_pavement CC0 Poly Haven https://polyhaven.com/a/red_sandstone_pave
 red_sandstone_wall CC0 Poly Haven https://polyhaven.com/a/red_sandstone_wall
 floor_tiles_02 CC0 Poly Haven https://polyhaven.com/a/floor_tiles_02
 grass_ground CC0 Poly Haven https://polyhaven.com/a/grass_ground
-The *_pt.png files are colour-corrected copies of the diffuse maps above.
+The *_pt.png files are colour-corrected copies of the diffuse maps above. The original diffuse and roughness maps are not kept in the project; only the normal maps and the *_pt.png copies are used.
