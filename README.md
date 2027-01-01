@@ -8,14 +8,14 @@
 
 ## Locomotion
 
-First-person walking: WASD to move and the mouse to look, using Unity's `CharacterController`. The temple is a large open space with stairs and a hall to explore at eye level, and walking is the way people already move in a browser. The player is pulled down a little every frame, so it follows the stairs down.
-Walk speed and mouse sensitivity can be changed in the settings panel.
+First-person walking: WASD to move and the mouse to look, using Unity's `CharacterController`.
+We chose it because the temple is a large open space with stairs and a hall that you explore at eye level, and walking is how people already move in a browser.
+Gravity keeps the player on the stairs, and walk speed and mouse sensitivity can be changed in the settings.
 
 ## Interaction
 
-The verb is **open**. Look at a door or the prayer book within 3 metres: it glows and a hint appears ("E: open the door"). Press **E** to open it, and **E** again or **Esc** to close it.
-- **Doors:** the nine hall doors swing open and shut, with a sound when they close.
-- **Prayer book:** opening the book shows a large reading panel with two short prayers. The player is paused while it is open. Press **E** or **Esc** to close it.
+The verb is **open**. Look at a door or the prayer book from within 3 metres: it glows and the hint line says "E: open the door". Press **E** to open it, and **E** or **Esc** to close it.
+The nine hall doors swing open and shut. The prayer book opens a reading panel with two short prayers and pauses the player.
 
 ## Interface
 
@@ -56,5 +56,7 @@ The team chose what to build, gave the instructions, tested every change and dec
 | PBR textures (normal maps and colour-corrected `*_pt.png` copies of the diffuse maps): marble_01, red_sandstone_pavement, red_sandstone_wall, floor_tiles_02, grass_ground (`Assets/LotusTemple/Textures/PBR`) | [Poly Haven](https://polyhaven.com) | CC0 |
 | Prayer texts in the reading panel: the Short Obligatory Prayer (Bahá'u'lláh) and a short prayer by 'Abdu'l-Bahá | *Bahá'í Prayers*, [Bahá'í Reference Library](https://reference.bahai.org/en/t/c/BP/bp-4.html) | Religious text, quoted with attribution; terms on [bahai.org](https://www.bahai.org) |
 | Reference photos (editor only, not in the build): 2 Wikimedia Commons photos | see [Docs/Credits.md](Docs/Credits.md) | CC BY-SA 4.0 / CC BY 4.0 |
+| Font Liberation Sans (the TextMesh Pro default font, used for the text in the game) | Red Hat, Inc., included with Unity's TextMesh Pro | SIL Open Font License 1.1 (`Assets/TextMesh Pro/Fonts/LiberationSans - OFL.txt`) |
+| MCP for Unity (editor-only package that connects the AI assistant to the Unity Editor; not in the build) | [CoplayDev/unity-mcp](https://github.com/CoplayDev/unity-mcp) | MIT |
 
 The structural prefabs (petals, podium, steps, walls, doors, benches, lamp posts) were modelled for this project.
