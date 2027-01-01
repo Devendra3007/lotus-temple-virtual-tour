@@ -48,6 +48,8 @@ public class TourMenu : MonoBehaviour
         selected = number;
         Color gold = new Color32(199, 158, 76, 255);
         Color grey = new Color32(49, 64, 74, 255);
+        Color paleGold = new Color32(245, 214, 140, 255);
+        Color red = new Color32(226, 58, 50, 255);
 
         for (int i = 0; i < stopButtons.Length; i++)
         {
@@ -55,6 +57,8 @@ public class TourMenu : MonoBehaviour
             stopButtons[i].image.color = on ? gold : grey;
             stopButtons[i].GetComponentInChildren<TMP_Text>().color = on ? Color.black : Color.white;
             stopDots[i].transform.localScale = Vector3.one * (on ? 1.4f : 1f);
+            stopDots[i].image.color = on ? red : paleGold;
+            stopDots[i].GetComponentInChildren<TMP_Text>().color = on ? Color.white : new Color32(20, 26, 31, 255);
         }
     }
 
