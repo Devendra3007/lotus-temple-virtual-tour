@@ -19225,7 +19225,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3911197645219270650, guid: a2c839428e7812e4d80c3ecf746d30bc, type: 3}
       propertyPath: m_text
-      value: Squeeze the grip on a door to swing it open or shut
+      value: Press E on a door to open or close it
       objectReference: {fileID: 0}
     - target: {fileID: 3911197645219270650, guid: a2c839428e7812e4d80c3ecf746d30bc, type: 3}
       propertyPath: m_fontColor32.rgba
@@ -29698,7 +29698,11 @@ PrefabInstance:
       propertyPath: m_text
       value: There is no altar, no pulpit, no pictures and no sermons. People of
         all faiths sit together in silence, and holy books of many religions can
-        be read or sung. Turn around and try the book on the stand by the entrance.
+        be read or sung. Try the book on the stand in the centre of the hall.
+      objectReference: {fileID: 0}
+    - target: {fileID: 295717266849026549, guid: a2c839428e7812e4d80c3ecf746d30bc, type: 3}
+      propertyPath: m_fontSize
+      value: 0.37
       objectReference: {fileID: 0}
     - target: {fileID: 295717266849026549, guid: a2c839428e7812e4d80c3ecf746d30bc, type: 3}
       propertyPath: m_fontColor32.rgba
@@ -29754,7 +29758,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3911197645219270650, guid: a2c839428e7812e4d80c3ecf746d30bc, type: 3}
       propertyPath: m_text
-      value: Squeeze the grip to pick up the prayer book
+      value: 
       objectReference: {fileID: 0}
     - target: {fileID: 3911197645219270650, guid: a2c839428e7812e4d80c3ecf746d30bc, type: 3}
       propertyPath: m_fontColor32.rgba
@@ -31477,7 +31481,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 782667539}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 1.6, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -69032,8 +69036,8 @@ MonoBehaviour:
   hallRadius: 15
   fadeEndRadius: 26
   outdoorVolume: 0.6
-  outdoorVolumeInside: 0.12
-  hallVolume: 0.5
+  outdoorVolumeInside: 0
+  hallVolume: 0
   fadeSpeed: 1.5
 --- !u!4 &1754929887
 Transform:
@@ -73268,7 +73272,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1859074889}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: 0.00351149, y: -0.9763467, z: 0.015839208, w: 0.21560146}
   m_LocalPosition: {x: 4.4957604, y: 1.8413291, z: 12.352}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -73297,7 +73301,7 @@ LookAtConstraint:
   m_Active: 1
   m_IsLocked: 0
   m_Sources:
-  - sourceTransform: {fileID: 0}
+  - sourceTransform: {fileID: 782667540}
     weight: 1
 --- !u!1 &1860074591
 GameObject:
@@ -74191,8 +74195,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Turn your left palm down and look at it, like checking a watch, to open
-    the tour menu. Or aim your teleport ray at a gold marker on the ground.
+  m_text: Press M to open the tour map. Pick a stop, then choose Teleport or Walk.
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -81354,7 +81357,7 @@ Transform:
   m_GameObject: {fileID: 2067855833}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 0.97629607, z: -0, w: 0.2164396}
-  m_LocalPosition: {x: 1.6039011, y: 0, z: 25.849958}
+  m_LocalPosition: {x: -0.98, y: 0, z: 13.24}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
